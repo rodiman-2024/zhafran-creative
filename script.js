@@ -176,7 +176,7 @@
       domain: "villamiradarma.my.id",
       url: "https://www.villamiradarma.my.id/",
       title: "Villa Miradarma",
-      img: "assets/portfolio-ubud.jpg",
+      img: "assets/portfolio-miradarma.jpg",
       desc: {
         id: "Landing page ramah keluarga untuk Villa Miradarma yang menonjolkan kenyamanan properti, rincian kapasitas tamu, dan akses booking langsung.",
         en: "Family-friendly landing page for Villa Miradarma showcasing property comfort, guest capacity details, and frictionless direct booking."
@@ -200,7 +200,7 @@
       domain: "vilagriliyasm.my.id",
       url: "https://www.vilagriliyasm.my.id/",
       title: "Vila Griliya SM",
-      img: "assets/portfolio-resort.jpg",
+      img: "assets/portfolio-griliya.jpg",
       desc: {
         id: "Website konsep modern dan bersih untuk Vila Griliya SM yang mempermudah calon tamu melihat suasana villa sekaligus langsung menghubungi admin.",
         en: "Clean, modern villa website for Vila Griliya SM designed to showcase the atmosphere and convert visitors into WhatsApp inquiries."
@@ -296,7 +296,7 @@
       domain: "balesembalun.my.id",
       url: "https://www.balesembalun.my.id/",
       title: "Bale Sembalun",
-      img: "assets/portfolio-bale.jpg",
+      img: "assets/portfolio-bale.png",
       desc: {
         id: "Konsep website eco-luxury retreat untuk Bale Sembalun yang memadukan kehangatan arsitektur lokal dengan kemudahan pemesanan digital.",
         en: "Eco-luxury retreat website for Bale Sembalun blending local architectural warmth with effortless digital direct booking."
@@ -320,7 +320,7 @@
       domain: "villaalinsembalun.my.id",
       url: "https://www.villaalinsembalun.my.id/",
       title: "Villa Alin Sembalun",
-      img: "assets/portfolio-cabin.jpg",
+      img: "assets/portfolio-alin.jpg",
       desc: {
         id: "Landing page strategis untuk Villa Alin Sembalun dengan ringkasan fasilitas lengkap, foto kamar jernih, dan tombol reservasi 1-klik.",
         en: "Conversion-focused landing page for Villa Alin Sembalun featuring clear room photography, full amenities, and 1-click booking."

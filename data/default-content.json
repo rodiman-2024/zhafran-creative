@@ -56,7 +56,7 @@
         "url": "https://www.villamiradarma.my.id/",
         "category": "private",
         "categoryLabel": "Private Villa",
-        "img": "assets/portfolio-ubud.jpg",
+        "img": "assets/portfolio-miradarma.jpg",
         "desc": "Landing page ramah keluarga untuk Villa Miradarma dengan rincian kamar, lokasi peta, dan tombol booking cepat.",
         "tags": ["Galeri HD", "Mobile Ready"],
         "highlights": [
@@ -73,7 +73,7 @@
         "url": "https://www.vilagriliyasm.my.id/",
         "category": "private",
         "categoryLabel": "Private Villa",
-        "img": "assets/portfolio-resort.jpg",
+        "img": "assets/portfolio-griliya.jpg",
         "desc": "Konsep website modern dan bersih untuk Vila Griliya SM yang memudahkan tamu cek fasilitas serta langsung deal via WA.",
         "tags": ["Fast Loading", "SEO Lokal"],
         "highlights": [
@@ -141,7 +141,7 @@
         "url": "https://www.balesembalun.my.id/",
         "category": "sembalun",
         "categoryLabel": "Villa Sembalun",
-        "img": "assets/portfolio-bale.jpg",
+        "img": "assets/portfolio-bale.png",
         "desc": "Konsep website boutique retreat bernuansa kearifan lokal Sembalun dengan fokus pengalaman menginap yang menenangkan.",
         "tags": ["Eco Retreat", "Direct Booking"],
         "highlights": [
@@ -158,7 +158,7 @@
         "url": "https://www.villaalinsembalun.my.id/",
         "category": "sembalun",
         "categoryLabel": "Villa Sembalun",
-        "img": "assets/portfolio-cabin.jpg",
+        "img": "assets/portfolio-alin.jpg",
         "desc": "Landing page penginapan strategis di Sembalun dengan ringkasan fasilitas, foto kamar jelas, dan reservasi 1-klik ke WA.",
         "tags": ["Sembalun", "1-Klik WhatsApp"],
         "highlights": [
