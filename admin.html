@@ -83,6 +83,9 @@
           <button type="button" class="sidebar__item" data-tab="pricing">
             <span>&#128176;</span> Paket Harga <em class="count-pill" id="pricingCount">3</em>
           </button>
+          <button type="button" class="sidebar__item" data-tab="testimonials">
+            <span>&#128172;</span> Testimoni WA <em class="count-pill" id="testiCount">4</em>
+          </button>
           <button type="button" class="sidebar__item" data-tab="founder">
             <span>&#128100;</span> Profil Founder
           </button>
@@ -264,6 +267,30 @@
             <button type="button" class="btn btn--gold" id="addPricingBtn">+ Tambah Paket</button>
           </div>
           <div id="pricingList" class="repeat-list"></div>
+        </section>
+
+        <!-- TAB 4b: TESTIMONI WA -->
+        <section class="panel" id="tab-testimonials">
+          <div class="panel__head panel__head--row">
+            <div>
+              <h2>Testimoni Asli dari Chat WhatsApp Klien</h2>
+              <p>Upload screenshot chat WA asli Anda (langsung muncul lengkap dengan zoom), atau isi teks chat agar otomatis tampil bergaya WhatsApp Dark Mode.</p>
+            </div>
+            <button type="button" class="btn btn--gold" id="addTestiBtn">+ Tambah Testimoni</button>
+          </div>
+
+          <div class="card grid-2" style="margin-bottom: 20px;">
+            <div class="field">
+              <label>Judul Baris 1 (Hijau Tua)</label>
+              <input type="text" data-bind="testimonials.title1" />
+            </div>
+            <div class="field">
+              <label>Judul Baris 2 (Aksen Bronze)</label>
+              <input type="text" data-bind="testimonials.title2" />
+            </div>
+          </div>
+
+          <div id="testiList" class="repeat-list"></div>
         </section>
 
         <!-- TAB 5: FOUNDER -->

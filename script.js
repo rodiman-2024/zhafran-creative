@@ -438,6 +438,7 @@
     id: {
       "nav.services": "Layanan",
       "nav.portfolio": "Portfolio",
+      "nav.testimonials": "Testimoni",
       "nav.process": "Proses",
       "nav.pricing": "Harga",
       "nav.faq": "FAQ",
@@ -581,6 +582,8 @@
       "pricing.p3f6": "Support prioritas & maintenance 3 bulan",
 
       "founder.title1": "Anda Merawat Tamu,",
+      "testimonials.title1": "Testimoni Asli dari",
+      "testimonials.title2": "Chat WhatsApp Klien",
       "founder.title2": "Saya Bantu Menarik Tamu Baru",
       "founder.p1":
         "Halo, saya Zhafran/Rudy. Mengelola villa sudah cukup menyita waktu Anda. Urusan website, desain, hingga alur pemesanan tamu, biar saya yang tangani sepenuhnya.",
@@ -627,6 +630,7 @@
     en: {
       "nav.services": "Services",
       "nav.portfolio": "Portfolio",
+      "nav.testimonials": "Testimonials",
       "nav.process": "Process",
       "nav.pricing": "Pricing",
       "nav.faq": "FAQ",
@@ -770,6 +774,8 @@
       "pricing.p3f6": "Priority support & 3-month maintenance",
 
       "founder.title1": "You Take Care of Your Guests,",
+      "testimonials.title1": "Real Testimonials from",
+      "testimonials.title2": "Client WhatsApp Chats",
       "founder.title2": "I Help Bring New Guests In",
       "founder.p1":
         "Hi, I'm Zhafran/Rudy. Managing a villa already takes enough of your time. Let me handle your website, design, and guest booking flow completely.",
@@ -1116,7 +1122,48 @@
       }
     }
 
-    // 5. Founder Section
+    // 5. Testimonials Dynamic Render & Lightbox
+    if (data.testimonials && Array.isArray(data.testimonials.items)) {
+      if (data.testimonials.title1) {
+        translations.id["testimonials.title1"] = data.testimonials.title1;
+        const el = document.querySelector('[data-i18n="testimonials.title1"]');
+        if (el && currentLang === "id") el.textContent = data.testimonials.title1;
+      }
+      if (data.testimonials.title2) {
+        translations.id["testimonials.title2"] = data.testimonials.title2;
+        const el = document.querySelector('[data-i18n="testimonials.title2"]');
+        if (el && currentLang === "id") el.textContent = data.testimonials.title2;
+      }
+
+      const testiGrid = document.getElementById("testimonialsGrid");
+      if (testiGrid && data.testimonials.items.length > 0) {
+        const waIconSvg = `<svg class="wa-footer-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Z" fill="currentColor" /></svg>`;
+        const zoomSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" /><path d="M11 8V14M8 11H14M20 20L16.2 16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>`;
+
+        testiGrid.innerHTML = data.testimonials.items
+          .map((item, idx) => {
+            const inner = item.image
+              ? `<img src="${escapeHtml(item.image)}" alt="Testimoni WhatsApp ${escapeHtml(item.name)}" class="wa-chat-screenshot" loading="lazy" />`
+              : `<div class="wa-chat-body">
+                  ${item.promptMsg ? `<div class="wa-bubble wa-bubble--out"><p>${escapeHtml(item.promptMsg)}</p><span class="wa-time">${escapeHtml(item.time1 || "10:15 ✓✓")}</span></div>` : ""}
+                  <div class="wa-bubble wa-bubble--in wa-bubble--highlight"><p>${escapeHtml(item.replyMsg || "")}</p><span class="wa-time">${escapeHtml(item.time2 || "10:20")}</span></div>
+                  ${item.thanksMsg ? `<div class="wa-bubble wa-bubble--out"><p>${escapeHtml(item.thanksMsg)}</p><span class="wa-time">${escapeHtml(item.time3 || "10:22 ✓✓")}</span></div>` : ""}
+                </div>`;
+            return `
+              <article class="wa-testi-card reveal is-visible" data-testi-idx="${idx}">
+                <div class="wa-chat-frame">
+                  <button type="button" class="wa-zoom-btn" aria-label="Perbesar testimoni" data-zoom-idx="${idx}">${zoomSvg}</button>
+                  ${inner}
+                </div>
+                <div class="wa-testi-card__footer">${waIconSvg}<strong>${escapeHtml(item.name)}</strong></div>
+              </article>`;
+          })
+          .join("");
+        bindTestimonialLightbox();
+      }
+    }
+
+    // 5b. Founder Section
     if (f.photo) {
       const img = document.querySelector(".founder-card__img");
       if (img) img.src = f.photo;
@@ -1201,5 +1248,43 @@
     }
   }
 
+  function bindTestimonialLightbox() {
+    const lb = document.getElementById("waLightbox");
+    const lbContent = document.getElementById("waLightboxContent");
+    const lbTitle = document.getElementById("waLightboxTitle");
+    if (!lb || !lbContent || !lbTitle) return;
+
+    function closeLb() {
+      lb.classList.remove("is-open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".wa-testi-card").forEach((card) => {
+      card.onclick = () => {
+        const frame = card.querySelector(".wa-chat-frame");
+        const nameEl = card.querySelector(".wa-testi-card__footer strong");
+        if (!frame) return;
+        const clone = frame.cloneNode(true);
+        const btn = clone.querySelector(".wa-zoom-btn");
+        if (btn) btn.remove();
+        lbContent.innerHTML = clone.innerHTML;
+        lbTitle.textContent = nameEl ? nameEl.textContent : "";
+        lb.classList.add("is-open");
+        lb.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      };
+    });
+
+    const closeBtn = document.getElementById("waLightboxClose");
+    const backdrop = document.getElementById("waLightboxBackdrop");
+    if (closeBtn) closeBtn.onclick = closeLb;
+    if (backdrop) backdrop.onclick = closeLb;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lb.classList.contains("is-open")) closeLb();
+    });
+  }
+
+  bindTestimonialLightbox();
   hydrateFromCms();
 })();

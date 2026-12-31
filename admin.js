@@ -25,6 +25,7 @@
 
   const portfolioListEl = document.getElementById("portfolioList");
   const pricingListEl = document.getElementById("pricingList");
+  const testiListEl = document.getElementById("testiList");
   const faqListEl = document.getElementById("faqList");
 
   let toastTimer = null;
@@ -210,6 +211,7 @@
 
     renderPortfolioList();
     renderPricingList();
+    renderTestiList();
     renderFaqList();
     updateCounts();
   }
@@ -217,6 +219,7 @@
   function updateCounts() {
     document.getElementById("portfolioCount").textContent = (cmsData.portfolio?.items || []).length;
     document.getElementById("pricingCount").textContent = (cmsData.pricing || []).length;
+    document.getElementById("testiCount").textContent = (cmsData.testimonials?.items || []).length;
     document.getElementById("faqCount").textContent = (cmsData.faq || []).length;
   }
 
@@ -540,6 +543,157 @@
     setDirty(true);
     renderPricingList();
     updateCounts();
+  });
+
+  /* ------------------------------------------------------------------------
+     WhatsApp Testimonials CRUD
+     ------------------------------------------------------------------------ */
+  function renderTestiList() {
+    if (!cmsData.testimonials) {
+      cmsData.testimonials = { title1: "Testimoni Asli dari", title2: "Chat WhatsApp Klien", items: [] };
+    }
+    const items = cmsData.testimonials.items || [];
+    testiListEl.innerHTML = items
+      .map(
+        (t, idx) => `
+      <div class="repeat-card" data-idx="${idx}">
+        <div class="repeat-card__header">
+          <div class="repeat-card__title-wrap">
+            ${t.image ? `<img src="${esc(t.image)}" alt="" class="repeat-card__mini-thumb" />` : ""}
+            <div>
+              <div class="repeat-card__title">${idx + 1}. ${esc(t.name || "Klien")}</div>
+              <div class="repeat-card__sub">${t.image ? "Mode Screenshot Asli" : "Mode Chat WA Otomatis"}</div>
+            </div>
+          </div>
+          <div class="repeat-card__tools">
+            <button type="button" class="btn--icon" data-action="up">&#8593;</button>
+            <button type="button" class="btn--icon" data-action="down">&#8595;</button>
+            <button type="button" class="btn--icon" data-action="delete" style="color:#f3a195;">Hapus</button>
+          </div>
+        </div>
+        <div class="repeat-card__body grid-2">
+          <div class="field field--full">
+            <label>Nama Klien / Nama Villa</label>
+            <input type="text" data-ts="name" value="${esc(t.name)}" />
+          </div>
+          <div class="field field--full">
+            <label>Screenshot Chat WA Asli (Opsional — jika diisi, gambar ini yang ditampilkan)</label>
+            <div class="image-picker">
+              ${t.image ? `<img src="${esc(t.image)}" alt="" class="image-picker__thumb image-picker__thumb--portrait" data-ts-preview />` : `<div class="image-picker__thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#8fa699;" data-ts-preview-empty>Belum ada screenshot</div>`}
+              <div class="image-picker__controls">
+                <input type="text" data-ts="image" value="${esc(t.image || "")}" placeholder="Kosongkan untuk tampilan chat otomatis, atau upload screenshot WA..." />
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <label class="btn btn--outline-gold btn--sm upload-label">
+                    Upload Screenshot WA
+                    <input type="file" accept="image/*" class="hidden-file" data-ts-upload />
+                  </label>
+                  ${t.image ? `<button type="button" class="btn btn--danger-outline btn--sm" data-ts-clear>Hapus Gambar</button>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label>Pesan Utama Testimoni Klien (Sorotan Emas — dipakai jika tidak upload screenshot)</label>
+            <textarea rows="3" data-ts="replyMsg">${esc(t.replyMsg || "")}</textarea>
+          </div>
+          <div class="field">
+            <label>Pesan Pembuka Anda (Bubble Hijau Atas)</label>
+            <textarea rows="2" data-ts="promptMsg">${esc(t.promptMsg || "")}</textarea>
+          </div>
+          <div class="field">
+            <label>Balasan Penutup Anda (Bubble Hijau Bawah)</label>
+            <textarea rows="2" data-ts="thanksMsg">${esc(t.thanksMsg || "")}</textarea>
+          </div>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    testiListEl.querySelectorAll(".repeat-card").forEach((card) => {
+      const idx = Number(card.dataset.idx);
+      const item = items[idx];
+
+      card.querySelectorAll("[data-ts]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const field = input.getAttribute("data-ts");
+          item[field] = input.value;
+          if (field === "name") {
+            card.querySelector(".repeat-card__title").textContent = `${idx + 1}. ${item.name || "Klien"}`;
+          }
+          setDirty(true);
+        });
+      });
+
+      const uploadInput = card.querySelector("[data-ts-upload]");
+      uploadInput.addEventListener("change", async () => {
+        const file = uploadInput.files?.[0];
+        if (!file) return;
+        showToast("Mengunggah screenshot WhatsApp...");
+        try {
+          const url = await uploadImageFile(file);
+          item.image = url;
+          setDirty(true);
+          renderTestiList();
+          showToast("Screenshot WA berhasil diunggah! Klik Simpan & Publikasikan.");
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          uploadInput.value = "";
+        }
+      });
+
+      const clearBtn = card.querySelector("[data-ts-clear]");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          item.image = "";
+          setDirty(true);
+          renderTestiList();
+        });
+      }
+
+      card.querySelector('[data-action="up"]').addEventListener("click", () => {
+        if (idx === 0) return;
+        [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+        setDirty(true);
+        renderTestiList();
+      });
+
+      card.querySelector('[data-action="down"]').addEventListener("click", () => {
+        if (idx >= items.length - 1) return;
+        [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
+        setDirty(true);
+        renderTestiList();
+      });
+
+      card.querySelector('[data-action="delete"]').addEventListener("click", () => {
+        if (!confirm(`Hapus testimoni "${item.name}"?`)) return;
+        items.splice(idx, 1);
+        setDirty(true);
+        renderTestiList();
+        updateCounts();
+      });
+    });
+  }
+
+  document.getElementById("addTestiBtn").addEventListener("click", () => {
+    if (!cmsData.testimonials) {
+      cmsData.testimonials = { title1: "Testimoni Asli dari", title2: "Chat WhatsApp Klien", items: [] };
+    }
+    cmsData.testimonials.items.push({
+      id: `t-${Date.now().toString(36)}`,
+      name: "Nama Klien / Villa",
+      image: "",
+      promptMsg: "Boleh minta sedikit testimoni untuk website barunya ya Pak/Bu? 🙏",
+      time1: "10:15 ✓✓",
+      replyMsg: "Hasil websitenya sangat memuaskan, rapi, dan mempermudah tamu booking langsung via WhatsApp!",
+      time2: "10:22",
+      thanksMsg: "Terima kasih banyak atas testimoninya 🙏😊",
+      time3: "10:23 ✓✓",
+    });
+    setDirty(true);
+    renderTestiList();
+    updateCounts();
+    showToast("Kartu testimoni baru ditambahkan.");
   });
 
   /* ------------------------------------------------------------------------

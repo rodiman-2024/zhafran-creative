@@ -226,6 +226,56 @@
       ]
     }
   ],
+  "testimonials": {
+    "title1": "Testimoni Asli dari",
+    "title2": "Chat WhatsApp Klien",
+    "items": [
+      {
+        "id": "t1",
+        "name": "Owner Gabbar Villa",
+        "image": "",
+        "promptMsg": "Alhamdulillah website gabbarvilla.my.id sudah aktif ya Pak. Kalau berkenan, boleh minta sedikit testimoni untuk pengalaman pembuatannya? 🙏",
+        "time1": "10:53 ✓✓",
+        "replyMsg": "Untuk pembuatan websitenya sangat welcome, rapi, dan cepat pengerjaannya. Sekarang tamu tinggal klik dari link bio langsung chat WA tanpa banyak tanya. Terima kasih Mas Zhafran/Rudy, sukses selalu! 👍",
+        "time2": "18:23",
+        "thanksMsg": "Wah mantap Pak, terima kasih banyak atas testimoninya 🙏😊",
+        "time3": "18:24 ✓✓"
+      },
+      {
+        "id": "t2",
+        "name": "HN Villa Sembalun",
+        "image": "",
+        "promptMsg": "Untuk website hnvillasembalun.my.id sudah bisa diakses ya Pak. Sebelum kirim panduan admin, boleh minta testimoninya dulu? 🙏",
+        "time1": "19:13 ✓✓",
+        "replyMsg": "Testimoni dari sudut pandang hasil: bagus banget, foto villa Sembalun jadi kelihatan berkelas dan sesuai budget 👍 Recommended pokoknya untuk pemilik villa!",
+        "time2": "22:01",
+        "thanksMsg": "Baik Pak, terima kasih banyak testimoninya 🙏😊",
+        "time3": "22:02 ✓✓"
+      },
+      {
+        "id": "t3",
+        "name": "Villa Sakura Sembalun",
+        "image": "",
+        "promptMsg": "Boleh saya minta sedikit ulasan terkait komunikasi, respon, dan proses pengerjaan website Villa Sakura kemarin Pak? 🙏",
+        "time1": "12:57 ✓✓",
+        "replyMsg": "Mas Rudy / ZhafranCreative memberikan jasa pembuatan website yang sangat memuaskan dan bisa diadu dari segi harga, kualitas tampilan, pelayanan, dan kecepatan pengerjaannya. Sangat bisa diandalkan 👍👍👍",
+        "time2": "13:04",
+        "thanksMsg": "Terima kasih banyak Pak atas kepercayaannya 😊🙏",
+        "time3": "13:05 ✓✓"
+      },
+      {
+        "id": "t4",
+        "name": "Dayana Bungalows",
+        "image": "",
+        "promptMsg": "Website dayanabungalows.my.id sudah live ya Bu, semoga membantu booking langsung dari tamu 😊🙏",
+        "time1": "09:30 ✓✓",
+        "replyMsg": "Terima kasih sudah dibuatkan website yang sangat bagus dan menarik, sangat membantu mempromosikan bungalow kami ke tamu luar kota. Semoga makin lancar usahanya ya!",
+        "time2": "09:54",
+        "thanksMsg": "Sama-sama Bu, sukses selalu untuk Dayana Bungalows 🙏",
+        "time3": "11:13 ✓✓"
+      }
+    ]
+  },
   "founder": {
     "photo": "assets/founder-zhafran.jpg",
     "title1": "Anda Merawat Tamu,",
