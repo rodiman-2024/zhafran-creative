@@ -940,6 +940,188 @@ button {
 }
 
 /* ==========================================================================
+   DIRECT BOOKING FLOW SECTION (ABOVE SERVICES)
+   ========================================================================== */
+.direct-flow-section {
+  background: #faf7f0;
+  color: var(--text-dark);
+  padding: 96px 0 88px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(20, 43, 33, 0.07);
+}
+
+.direct-flow__palm {
+  position: absolute;
+  top: -20px;
+  left: -24px;
+  width: min(440px, 52vw);
+  height: auto;
+  pointer-events: none;
+  filter: blur(5px);
+}
+
+.direct-flow__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+}
+
+.direct-flow__head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.direct-flow__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-dark);
+}
+
+.direct-flow__title > span {
+  display: block;
+}
+
+.direct-flow__from {
+  font-style: normal;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.direct-flow__accent {
+  color: #a66c36;
+  font-weight: 700;
+}
+
+/* 3-Step Visual Journey */
+.flow-diagram {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 580px;
+  margin: 0 auto 52px;
+}
+
+.flow-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 112px;
+  text-align: center;
+}
+
+.flow-node__circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.4px solid rgba(184, 149, 80, 0.55);
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(19, 42, 32, 0.06);
+}
+
+.flow-node__circle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.flow-node__circle--active {
+  background: #1b4332;
+  border-color: rgba(211, 178, 111, 0.72);
+  color: var(--gold-light);
+  box-shadow: 0 10px 26px rgba(27, 67, 50, 0.25);
+}
+
+.flow-node__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.flow-line {
+  flex: 1;
+  height: 1.5px;
+  margin-top: 28px;
+  background: linear-gradient(90deg, rgba(184, 149, 80, 0.35), rgba(184, 149, 80, 0.75), rgba(184, 149, 80, 0.35));
+}
+
+/* 2x2 Benefit Cards */
+.direct-flow__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.flow-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 30px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  border: 1px solid rgba(20, 43, 33, 0.06);
+  box-shadow: 0 12px 32px rgba(19, 42, 32, 0.055);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.flow-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c69a55 0%, #e4cb92 55%, rgba(228, 203, 146, 0.15) 100%);
+}
+
+.flow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(19, 42, 32, 0.1);
+}
+
+.flow-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #163829;
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(22, 56, 41, 0.22);
+}
+
+.flow-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.flow-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.flow-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #536058;
+}
+
+/* ==========================================================================
    SAVINGS CALCULATOR + SERVICES
    ========================================================================== */
 .savings-card {
@@ -2280,11 +2462,25 @@ button {
   .services-grid,
   .portfolio-grid,
   .testimonials-grid,
+  .direct-flow__grid,
   .process-grid,
   .pricing-grid,
   .footer__grid,
   .modal__dialog {
     grid-template-columns: 1fr;
+  }
+
+  .flow-node {
+    min-width: 82px;
+  }
+
+  .flow-node__label {
+    font-size: 0.76rem;
+  }
+
+  .flow-card {
+    padding: 24px 20px;
+    gap: 16px;
   }
 
   .floating-wa-card {
