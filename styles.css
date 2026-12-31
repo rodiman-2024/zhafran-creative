@@ -1419,6 +1419,114 @@ button {
 }
 
 /* ==========================================================================
+   FOUNDER / PERSONAL NOTE SECTION
+   ========================================================================== */
+.founder-section {
+  background: #faf7f0;
+  color: var(--text-dark);
+  padding: 104px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-section__palm {
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: min(460px, 55vw);
+  height: auto;
+  pointer-events: none;
+  filter: blur(5px);
+}
+
+.founder-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.founder-photo-col {
+  display: flex;
+  justify-content: center;
+}
+
+.founder-card {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 3 / 4;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #e9e3d5;
+  box-shadow: -18px 26px 54px rgba(19, 42, 32, 0.16), 0 6px 18px rgba(19, 42, 32, 0.08);
+  transform: perspective(1000px) rotateY(4deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.founder-card:hover {
+  transform: perspective(1000px) rotateY(0deg) translateY(-4px);
+  box-shadow: 0 32px 64px rgba(19, 42, 32, 0.2);
+}
+
+.founder-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.founder-content {
+  max-width: 580px;
+}
+
+.founder-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.founder-title__accent {
+  color: #a66c36;
+}
+
+.founder-desc {
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: #525d57;
+  margin-bottom: 18px;
+}
+
+.founder-desc:last-of-type {
+  margin-bottom: 32px;
+}
+
+.btn--forest {
+  background: #1b4332;
+  color: #f8f5ee;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 28px rgba(27, 67, 50, 0.24);
+}
+
+.btn--forest:hover {
+  background: #133124;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(27, 67, 50, 0.34);
+}
+
+.section--faq-alt {
+  background: #f3eee3;
+  border-top: 1px solid rgba(20, 43, 33, 0.07);
+}
+
+/* ==========================================================================
    FAQ SECTION
    ========================================================================== */
 .faq-list {
@@ -1850,6 +1958,21 @@ button {
 
   .pricing-card--featured {
     transform: none;
+  }
+
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: left;
+  }
+
+  .founder-card {
+    max-width: 320px;
+    transform: none;
+  }
+
+  .founder-content {
+    margin-inline: auto;
   }
 
   .cta-banner {

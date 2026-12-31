@@ -443,6 +443,14 @@
       "pricing.p3f5": "Email konfirmasi reservasi otomatis ke tamu",
       "pricing.p3f6": "Support prioritas & maintenance 3 bulan",
 
+      "founder.title1": "Anda Merawat Tamu,",
+      "founder.title2": "Saya Bantu Menarik Tamu Baru",
+      "founder.p1":
+        "Halo, saya Zhafran/Rudy. Mengelola villa sudah cukup menyita waktu Anda. Urusan website, desain, hingga alur pemesanan tamu, biar saya yang tangani sepenuhnya.",
+      "founder.p2":
+        "Fokus saya satu: membantu calon tamu merasa yakin dan menghubungi Anda lewat WhatsApp untuk memesan. Anda cukup fokus pada pelayanan terbaik bagi tamu.",
+      "founder.cta": "Konsultasi Gratis via WhatsApp",
+
       "faq.eyebrow": "PERTANYAAN UMUM",
       "faq.title": "Hal yang Sering Ditanyakan Pemilik Villa",
       "faq.q1": "Apakah harga sudah termasuk domain dan hosting?",
@@ -611,6 +619,14 @@
       "pricing.p3f4": "Admin dashboard for rates, promos & date blocks",
       "pricing.p3f5": "Automated booking confirmation emails",
       "pricing.p3f6": "Priority support & 3-month maintenance",
+
+      "founder.title1": "You Take Care of Your Guests,",
+      "founder.title2": "I Help Bring New Guests In",
+      "founder.p1":
+        "Hi, I'm Zhafran/Rudy. Managing a villa already takes enough of your time. Let me handle your website, design, and guest booking flow completely.",
+      "founder.p2":
+        "My focus is simple: helping prospective guests feel confident and message you directly on WhatsApp to book. You just focus on delivering the best hospitality.",
+      "founder.cta": "Free Consultation via WhatsApp",
 
       "faq.eyebrow": "FREQUENTLY ASKED QUESTIONS",
       "faq.title": "Common Questions from Villa Owners",
