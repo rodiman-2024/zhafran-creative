@@ -1157,6 +1157,32 @@ button {
   gap: 26px;
 }
 
+.portfolio-grid--eight {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.portfolio-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.portfolio-card__actions .btn {
+  flex: 1;
+}
+
+.btn--xs {
+  padding: 9px 12px;
+  font-size: 0.8rem;
+}
+
+.modal__actions--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .portfolio-card {
   background: var(--emerald-card);
   border: 1px solid var(--emerald-border);
@@ -1178,6 +1204,7 @@ button {
 }
 
 .portfolio-card__browser {
+  display: block;
   background: var(--ivory);
   padding: 10px 10px 0;
 }
@@ -1236,7 +1263,7 @@ button {
 }
 
 .portfolio-card__body {
-  padding: 24px;
+  padding: 20px 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1944,6 +1971,7 @@ button {
   .savings-card,
   .services-grid,
   .portfolio-grid,
+  .portfolio-grid--eight,
   .pricing-grid {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -148,72 +148,195 @@
   });
 
   const projectData = {
-    svara: {
-      domain: "svaraubud.com",
-      title: "Svara Ubud Sanctuary",
+    gabbar: {
+      domain: "gabbarvilla.my.id",
+      url: "https://www.gabbarvilla.my.id/",
+      title: "Gabbar Villa",
+      img: "assets/portfolio-gabbar.jpg",
+      desc: {
+        id: "Website direct booking untuk Gabbar Villa dengan tampilan modern-elegan, galeri fasilitas lengkap, dan tombol reservasi langsung ke WhatsApp pemilik villa.",
+        en: "Direct-booking website for Gabbar Villa featuring an elegant modern layout, full amenity gallery, and instant WhatsApp reservations."
+      },
+      highlights: {
+        id: [
+          "Tampilan mobile-first yang ringan & cepat dibuka dari iklan maupun Google",
+          "Ringkasan kamar, fasilitas, dan lokasi yang jelas tanpa tamu banyak tanya",
+          "Tombol booking langsung ke WhatsApp tanpa potongan komisi OTA",
+          "Domain resmi gabbarvilla.my.id dengan sertifikat SSL aman"
+        ],
+        en: [
+          "Fast mobile-first layout built for social media and Google visitors",
+          "Clear room, amenity, and location highlights to boost guest confidence",
+          "Direct WhatsApp reservation flow with zero OTA commissions",
+          "Live on gabbarvilla.my.id with full HTTPS security"
+        ]
+      }
+    },
+    miradarma: {
+      domain: "villamiradarma.my.id",
+      url: "https://www.villamiradarma.my.id/",
+      title: "Villa Miradarma",
       img: "assets/portfolio-ubud.jpg",
       desc: {
-        id: "Website direct booking bernuansa tropis mewah untuk private infinity pool villa di Ubud. Dirancang untuk memaksimalkan reservasi dari Instagram Ads dan Google Search.",
-        en: "Luxury tropical direct-booking website for a private infinity pool villa in Ubud. Engineered to convert Instagram Ads and Google Search visitors effortlessly."
+        id: "Landing page ramah keluarga untuk Villa Miradarma yang menonjolkan kenyamanan properti, rincian kapasitas tamu, dan akses booking langsung.",
+        en: "Family-friendly landing page for Villa Miradarma showcasing property comfort, guest capacity details, and frictionless direct booking."
       },
       highlights: {
         id: [
-          "Form booking otomatis lengkap dengan kalkulasi jumlah malam",
-          "Tersedia pilihan bahasa Indonesia & Inggris untuk turis asing",
-          "Galeri foto berkecepatan tinggi dengan tampilan editorial",
-          "Notifikasi reservasi instan langsung ke WhatsApp admin villa"
+          "Presentasi visual properti yang rapi & terpercaya",
+          "Informasi tarif, fasilitas utama, dan peta lokasi terintegrasi",
+          "Alur pemesanan langsung via WhatsApp dalam 1 klik",
+          "Siap dibagikan di bio Instagram, Google Maps, dan status WhatsApp"
         ],
         en: [
-          "Automated booking form with instant multi-night calculation",
-          "Bilingual Indonesian & English experience for international guests",
-          "Fast-loading editorial gallery optimized for mobile screens",
-          "Instant reservation details sent directly to the villa WhatsApp"
+          "Clean, trustworthy editorial presentation of the villa",
+          "Integrated rates, key amenities, and map directions",
+          "One-click direct booking via WhatsApp",
+          "Ready to share on Instagram bio, Google Maps, and WhatsApp"
         ]
       }
     },
-    kala: {
-      domain: "kalahighland.id",
-      title: "Kala Highland Cabin",
-      img: "assets/portfolio-cabin.jpg",
-      desc: {
-        id: "Landing page bernuansa hangat untuk glamping dan wooden cabin di pegunungan. Memudahkan tamu memilih tipe kabin, paket BBQ, serta rute menuju lokasi.",
-        en: "Warm editorial landing page for a highland glamping and wooden cabin retreat, showcasing cabin types, BBQ add-ons, and easy directions."
-      },
-      highlights: {
-        id: [
-          "Katalog tipe kabin lengkap dengan kapasitas & fasilitas",
-          "Pilihan paket add-on (BBQ Dinner, Floating Breakfast, Bonfire)",
-          "Integrasi peta Google Maps & petunjuk akses kendaraan",
-          "Tombol booking WhatsApp dengan format pesan otomatis"
-        ],
-        en: [
-          "Cabin catalog with clear capacity and amenities breakdown",
-          "Add-on packages showcase (BBQ Dinner, Breakfast, Bonfire)",
-          "Integrated Google Maps and clear road access info",
-          "Pre-filled WhatsApp booking messages for zero friction"
-        ]
-      }
-    },
-    nusa: {
-      domain: "nusalokaresort.com",
-      title: "Nusa Loka Beach Resort",
+    griliya: {
+      domain: "vilagriliyasm.my.id",
+      url: "https://www.vilagriliyasm.my.id/",
+      title: "Vila Griliya SM",
       img: "assets/portfolio-resort.jpg",
       desc: {
-        id: "Website multi-halaman untuk boutique resort tepi pantai dengan kalender ketersediaan real-time, sinkronisasi iCal OTA, dan opsi pembayaran online.",
-        en: "Multi-page beachfront boutique resort website featuring real-time availability calendar, OTA iCal sync, and online payment support."
+        id: "Website konsep modern dan bersih untuk Vila Griliya SM yang mempermudah calon tamu melihat suasana villa sekaligus langsung menghubungi admin.",
+        en: "Clean, modern villa website for Vila Griliya SM designed to showcase the atmosphere and convert visitors into WhatsApp inquiries."
       },
       highlights: {
         id: [
-          "Halaman khusus tiap tipe suite & beachfront villa",
-          "Sinkronisasi kalender iCal dengan Airbnb & Booking.com",
-          "Dukungan pembayaran QRIS, Virtual Account, dan Kartu Kredit",
-          "Optimasi SEO lokal untuk kata kunci penginapan tepi pantai"
+          "Struktur landing page persuasif khusus bisnis penginapan",
+          "Galeri foto beresolusi tinggi yang tetap ringan di jaringan seluler",
+          "Integrasi tombol konsultasi & booking cepat via WhatsApp",
+          "Optimasi struktur halaman untuk pencarian Google lokal"
         ],
         en: [
-          "Dedicated pages for every suite and beachfront villa type",
-          "Two-way iCal calendar sync with Airbnb & Booking.com",
-          "Supports QRIS, Virtual Account, and Credit Card payments",
-          "Local SEO structure tailored for beachfront resort searches"
+          "Persuasive hospitality landing page structure",
+          "Crisp photo gallery optimized for fast mobile loading",
+          "Quick inquiry and booking buttons linked straight to WhatsApp",
+          "Local SEO friendly page structure for Google Search"
+        ]
+      }
+    },
+    hn: {
+      domain: "hnvillasembalun.my.id",
+      url: "https://www.hnvillasembalun.my.id/",
+      title: "HN Villa Sembalun",
+      img: "assets/portfolio-hn.jpg",
+      desc: {
+        id: "Website resmi untuk HN Villa Sembalun yang menampilkan pesona penginapan di dataran tinggi Sembalun dengan reservasi langsung tanpa perantara.",
+        en: "Official website for HN Villa Sembalun highlighting highland Sembalun hospitality with commission-free direct reservations."
+      },
+      highlights: {
+        id: [
+          "Menonjolkan panorama alam dan suasana sejuk khas Sembalun",
+          "Detail tipe kamar, kapasitas, dan fasilitas ditampilkan ringkas",
+          "Akses cepat booking WhatsApp langsung ke pengelola villa",
+          "Desain responsif yang nyaman dilihat di HP maupun desktop"
+        ],
+        en: [
+          "Highlights the cool mountain atmosphere and scenic views of Sembalun",
+          "Concise room types, capacity, and amenity presentation",
+          "Direct WhatsApp booking straight to the villa host",
+          "Responsive layout tailored for both mobile and desktop guests"
+        ]
+      }
+    },
+    sakura: {
+      domain: "villasakurasembalun.my.id",
+      url: "https://www.villasakurasembalun.my.id/",
+      title: "Villa Sakura Sembalun",
+      img: "assets/portfolio-sakura.jpg",
+      desc: {
+        id: "Tampilan visual estetik untuk Villa Sakura Sembalun lengkap dengan katalog unit, informasi menginap, dan tombol pemesanan langsung.",
+        en: "Aesthetic showcase website for Villa Sakura Sembalun complete with unit catalog, stay details, and direct booking CTAs."
+      },
+      highlights: {
+        id: [
+          "Visual hangat dan estetik sesuai karakter Villa Sakura Sembalun",
+          "Informasi fasilitas, peraturan menginap, dan lokasi Google Maps",
+          "Memudahkan tamu luar kota & wisatawan langsung booking tanpa ragu",
+          "Domain resmi villasakurasembalun.my.id aktif 24 jam"
+        ],
+        en: [
+          "Warm aesthetic design aligned with Villa Sakura Sembalun's character",
+          "Clear amenities, house info, and Google Maps integration",
+          "Builds instant trust for out-of-town travelers and tourists",
+          "Live 24/7 on villasakurasembalun.my.id"
+        ]
+      }
+    },
+    dayana: {
+      domain: "dayanabungalows.my.id",
+      url: "https://www.dayanabungalows.my.id/",
+      title: "Dayana Bungalows",
+      img: "assets/portfolio-dayana.jpg",
+      desc: {
+        id: "Website boutique bungalow bernuansa tropis hangat untuk Dayana Bungalows yang siap menerima tamu domestik maupun wisatawan mancanegara.",
+        en: "Warm tropical boutique bungalow website for Dayana Bungalows ready to welcome both domestic and international travelers."
+      },
+      highlights: {
+        id: [
+          "Menampilkan keunikan arsitektur bungalow dan suasana taman tropis",
+          "Navigasi sederhana agar tamu langsung menemukan informasi penting",
+          "Integrasi WhatsApp direct booking tanpa potongan komisi OTA",
+          "Kecepatan akses tinggi & ramah pencarian Google"
+        ],
+        en: [
+          "Showcases the bungalow architecture and tropical garden vibe",
+          "Simple navigation so guests find essential info immediately",
+          "Commission-free direct WhatsApp booking integration",
+          "Fast loading speed and search-friendly markup"
+        ]
+      }
+    },
+    bale: {
+      domain: "balesembalun.my.id",
+      url: "https://www.balesembalun.my.id/",
+      title: "Bale Sembalun",
+      img: "assets/portfolio-bale.jpg",
+      desc: {
+        id: "Konsep website eco-luxury retreat untuk Bale Sembalun yang memadukan kehangatan arsitektur lokal dengan kemudahan pemesanan digital.",
+        en: "Eco-luxury retreat website for Bale Sembalun blending local architectural warmth with effortless digital direct booking."
+      },
+      highlights: {
+        id: [
+          "Nuansa editorial tenang yang mencerminkan karakter Bale Sembalun",
+          "Galeri kamar, ruang santai, dan pemandangan sekitar yang menggugah",
+          "Alur pemesanan langsung via WhatsApp dengan pesan siap kirim",
+          "Meningkatkan citra premium properti di mata calon tamu"
+        ],
+        en: [
+          "Serene editorial aesthetic reflecting Bale Sembalun's identity",
+          "Inviting gallery of rooms, lounges, and surrounding highland scenery",
+          "Pre-filled WhatsApp direct booking flow for effortless reservations",
+          "Elevates brand positioning for discerning travelers"
+        ]
+      }
+    },
+    alin: {
+      domain: "villaalinsembalun.my.id",
+      url: "https://www.villaalinsembalun.my.id/",
+      title: "Villa Alin Sembalun",
+      img: "assets/portfolio-cabin.jpg",
+      desc: {
+        id: "Landing page strategis untuk Villa Alin Sembalun dengan ringkasan fasilitas lengkap, foto kamar jernih, dan tombol reservasi 1-klik.",
+        en: "Conversion-focused landing page for Villa Alin Sembalun featuring clear room photography, full amenities, and 1-click booking."
+      },
+      highlights: {
+        id: [
+          "Ringkasan lengkap fasilitas & keunggulan lokasi di Sembalun",
+          "Desain responsif yang rapi saat dibuka dari Instagram maupun Google Maps",
+          "Tombol booking WhatsApp langsung masuk ke pemilik/admin villa",
+          "Siap menerima reservasi langsung 24/7 tanpa potongan komisi"
+        ],
+        en: [
+          "Complete amenity overview and prime Sembalun location highlights",
+          "Responsive layout optimized for Instagram and Google Maps traffic",
+          "Direct WhatsApp booking sent straight to the villa host",
+          "Ready for 24/7 commission-free direct reservations"
         ]
       }
     }
@@ -225,6 +348,7 @@
   const modalTitle = document.getElementById("modalTitle");
   const modalDesc = document.getElementById("modalDesc");
   const modalHighlights = document.getElementById("modalHighlights");
+  const modalLiveBtn = document.getElementById("modalLiveBtn");
   const modalWaBtn = document.getElementById("modalWaBtn");
 
   function openModal(projectKey) {
@@ -237,9 +361,10 @@
     modalTitle.textContent = item.title;
     modalDesc.textContent = item.desc[currentLang];
     modalHighlights.innerHTML = item.highlights[currentLang].map((text) => `<li>${text}</li>`).join("");
+    modalLiveBtn.href = item.url;
 
     const waText = encodeURIComponent(
-      `Halo ZhafranCreative, saya tertarik membuat website villa dengan gaya seperti portfolio ${item.title}.`
+      `Halo Zhafran/Rudy dari ZhafranCreative, saya tertarik membuat website villa seperti portfolio ${item.title} (${item.domain}).`
     );
     modalWaBtn.href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
 
@@ -377,21 +502,33 @@
       "services.c6Desc":
         "Cegah double booking! Ketersediaan tanggal dapat dihubungkan dengan kalender Airbnb, Booking.com, atau dikelola mudah lewat HP.",
 
-      "portfolio.eyebrow": "CONTOH HASIL & PORTFOLIO",
-      "portfolio.title": "Desain Website yang Membuat Tamu Langsung Jatuh Hati",
+      "portfolio.eyebrow": "PORTOFOLIO WEBSITE & KONSEP VILLA",
+      "portfolio.title": "Portofolio Website & Konsep Villa yang Sudah Kami Bangun",
       "portfolio.subtitle":
-        "Setiap proyek kami racik sesuai karakter arsitektur dan suasana unik properti Anda — bukan template pasaran.",
-      "portfolio.fAll": "Semua",
-      "portfolio.fVilla": "Villa Bali",
-      "portfolio.fGlamping": "Glamping & Cabin",
-      "portfolio.fResort": "Boutique Resort",
+        "Kumpulan website live & konsep villa yang dirancang khusus untuk memaksimalkan direct booking tanpa komisi OTA. Klik langsung untuk melihat websitenya.",
+      "portfolio.fAll": "Semua (8)",
+      "portfolio.fSembalun": "Villa Sembalun",
+      "portfolio.fPrivate": "Private Villa",
+      "portfolio.fBungalow": "Bungalow",
       "portfolio.p1Desc":
-        "Website direct booking untuk private pool villa di Ubud dengan kalkulator harga per malam, galeri HD, dan konfirmasi instan via WhatsApp.",
+        "Website direct booking elegan untuk private villa dengan galeri fasilitas lengkap dan reservasi instan ke WhatsApp.",
       "portfolio.p2Desc":
-        "Landing page hangat untuk glamping & wooden cabin di dataran tinggi lengkap dengan paket staycation, add-on BBQ, dan jadwal check-in.",
+        "Landing page ramah keluarga untuk Villa Miradarma dengan rincian kamar, lokasi peta, dan tombol booking cepat.",
       "portfolio.p3Desc":
-        "Website multi-kamar untuk boutique resort tepi pantai dengan kalender ketersediaan, payment gateway, dan pengalaman mobile super mulus.",
-      "portfolio.viewDetail": "Lihat Detail Demo",
+        "Konsep website modern dan bersih untuk Vila Griliya SM yang memudahkan tamu cek fasilitas serta langsung deal via WA.",
+      "portfolio.p4Desc":
+        "Website hospitality bernuansa sejuk pegunungan Sembalun dengan highlight view bukit & alur booking praktis.",
+      "portfolio.p5Desc":
+        "Tampilan visual estetik untuk Villa Sakura Sembalun lengkap dengan katalog unit, harga per malam, dan integrasi Maps.",
+      "portfolio.p6Desc":
+        "Website tropis hangat untuk Dayana Bungalows yang siap menjangkau tamu domestik maupun wisatawan mancanegara.",
+      "portfolio.p7Desc":
+        "Konsep website boutique retreat bernuansa kearifan lokal Sembalun dengan fokus pengalaman menginap yang menenangkan.",
+      "portfolio.p8Desc":
+        "Landing page penginapan strategis di Sembalun dengan ringkasan fasilitas, foto kamar jelas, dan reservasi 1-klik ke WA.",
+      "portfolio.visitSite": "Kunjungi Web ↗",
+      "portfolio.detailBtn": "Detail",
+      "modal.visitLive": "Buka Website Live ↗",
 
       "process.eyebrow": "ALUR PENGERJAAN",
       "process.title": "Proses Mudah, Transparan, dan Tanpa Ribet Teknis",
@@ -554,21 +691,33 @@
       "services.c6Desc":
         "Prevent double bookings by syncing availability with Airbnb and Booking.com calendars or updating right from your phone.",
 
-      "portfolio.eyebrow": "CURATED WORK & PORTFOLIO",
-      "portfolio.title": "Websites Crafted to Make Guests Fall in Love at First Click",
+      "portfolio.eyebrow": "WEBSITE PORTFOLIO & VILLA CONCEPTS",
+      "portfolio.title": "Live Villa Websites & Concepts We Have Built",
       "portfolio.subtitle":
-        "Every site is tailored to the architecture, mood, and story of your property — never generic templates.",
-      "portfolio.fAll": "All",
-      "portfolio.fVilla": "Bali Villa",
-      "portfolio.fGlamping": "Glamping & Cabin",
-      "portfolio.fResort": "Boutique Resort",
+        "Explore our curated portfolio of real villa websites and hospitality concepts built to drive commission-free direct bookings.",
+      "portfolio.fAll": "All (8)",
+      "portfolio.fSembalun": "Sembalun Villas",
+      "portfolio.fPrivate": "Private Villas",
+      "portfolio.fBungalow": "Bungalows",
       "portfolio.p1Desc":
-        "Direct-booking website for an Ubud private pool villa with nightly rate calculator, HD gallery, and instant WhatsApp booking.",
+        "Elegant direct-booking website for Gabbar Villa with full amenity galleries and instant WhatsApp reservations.",
       "portfolio.p2Desc":
-        "Warm highland landing page for a wooden cabin & glamping retreat with staycation packages, BBQ add-ons, and check-in guide.",
+        "Family-friendly landing page for Villa Miradarma showcasing room details, map location, and quick booking CTAs.",
       "portfolio.p3Desc":
-        "Multi-room beachfront boutique resort website featuring availability calendar, online payments, and silky mobile UX.",
-      "portfolio.viewDetail": "Inspect Demo Details",
+        "Clean, modern villa website for Vila Griliya SM built to present amenities clearly and drive WhatsApp bookings.",
+      "portfolio.p4Desc":
+        "Cool highland hospitality website for HN Villa Sembalun highlighting mountain views and effortless booking.",
+      "portfolio.p5Desc":
+        "Aesthetic visual showcase for Villa Sakura Sembalun featuring unit catalog, nightly rates, and Maps integration.",
+      "portfolio.p6Desc":
+        "Warm tropical website for Dayana Bungalows ready to welcome both domestic and international guests.",
+      "portfolio.p7Desc":
+        "Boutique eco-retreat concept for Bale Sembalun blending local charm with serene direct-booking UX.",
+      "portfolio.p8Desc":
+        "Conversion-focused landing page for Villa Alin Sembalun with crisp room photos and 1-click WhatsApp booking.",
+      "portfolio.visitSite": "Visit Site ↗",
+      "portfolio.detailBtn": "Details",
+      "modal.visitLive": "Open Live Website ↗",
 
       "process.eyebrow": "HOW IT WORKS",
       "process.title": "Simple, Transparent Process — Zero Technical Hassle",
