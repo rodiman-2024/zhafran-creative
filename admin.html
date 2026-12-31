@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS — ZhafranCreative</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- ================= LOGIN VIEW ================= -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="login-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 6C20 14 20 22 24 26C28 22 28 14 24 6Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9.5 34.5C17.5 33.5 23 29.5 24 26C19 25 12 27.5 9.5 34.5Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M38.5 34.5C36 27.5 29 25 24 26C25 29.5 30.5 33.5 38.5 34.5Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="26" r="2.2" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <h1>Zhafran<span>CREATIVE</span></h1>
+          <p>Panel Admin CMS</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="loginEmail">Email Admin</label>
+          <input type="email" id="loginEmail" autocomplete="username" placeholder="lbkexperiment@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Masukkan password admin" required />
+        </div>
+        <div class="form-error" id="loginError" role="alert"></div>
+        <button type="submit" class="btn btn--gold btn--full" id="loginBtn">Masuk ke Panel CMS</button>
+      </form>
+
+      <a href="/" class="login-back">&larr; Kembali ke Website Utama</a>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN SHELL ================= -->
+  <div class="admin-app is-hidden" id="adminApp">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Buka navigasi">&#9776;</button>
+        <div class="topbar__brand">
+          <strong>ZhafranCreative</strong>
+          <span class="badge">CMS</span>
+        </div>
+        <span class="save-state" id="saveState">Tersimpan</span>
+      </div>
+
+      <div class="topbar__right">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Lihat Website &#8599;</a>
+        <button type="button" class="btn btn--gold" id="publishBtn">Simpan &amp; Publikasikan</button>
+        <button type="button" class="btn btn--danger-outline" id="logoutBtn">Keluar</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar__nav">
+          <button type="button" class="sidebar__item is-active" data-tab="general">
+            <span>&#9881;</span> Umum &amp; Kontak
+          </button>
+          <button type="button" class="sidebar__item" data-tab="hero">
+            <span>&#9733;</span> Hero &amp; Mockup
+          </button>
+          <button type="button" class="sidebar__item" data-tab="portfolio">
+            <span>&#127969;</span> Portofolio Villa <em class="count-pill" id="portfolioCount">8</em>
+          </button>
+          <button type="button" class="sidebar__item" data-tab="pricing">
+            <span>&#128176;</span> Paket Harga <em class="count-pill" id="pricingCount">3</em>
+          </button>
+          <button type="button" class="sidebar__item" data-tab="founder">
+            <span>&#128100;</span> Profil Founder
+          </button>
+          <button type="button" class="sidebar__item" data-tab="faq">
+            <span>&#10067;</span> FAQ <em class="count-pill" id="faqCount">6</em>
+          </button>
+          <button type="button" class="sidebar__item" data-tab="backup">
+            <span>&#128190;</span> CTA &amp; Backup
+          </button>
+        </nav>
+
+        <div class="sidebar__footer">
+          <small>Login sebagai:</small>
+          <strong id="adminEmailDisplay">lbkexperiment@gmail.com</strong>
+          <small id="lastUpdatedDisplay">Terakhir diperbarui: -</small>
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- TAB 1: GENERAL -->
+        <section class="panel is-active" id="tab-general">
+          <div class="panel__head">
+            <h2>Umum &amp; Informasi Kontak</h2>
+            <p>Perubahan nomor WhatsApp dan email di sini otomatis memperbarui semua tombol di seluruh website.</p>
+          </div>
+          <div class="card grid-2">
+            <div class="field">
+              <label>Nama Brand Utama</label>
+              <input type="text" data-bind="general.brandMain" />
+            </div>
+            <div class="field">
+              <label>Sub-Brand (Uppercase)</label>
+              <input type="text" data-bind="general.brandSub" />
+            </div>
+            <div class="field">
+              <label>Nomor WhatsApp (Format Internasional, tanpa +)</label>
+              <input type="text" data-bind="general.whatsappNumber" placeholder="6285801112024" />
+            </div>
+            <div class="field">
+              <label>Tampilan Nomor WhatsApp</label>
+              <input type="text" data-bind="general.whatsappDisplay" placeholder="0858-0111-2024" />
+            </div>
+            <div class="field">
+              <label>Email Kontak</label>
+              <input type="email" data-bind="general.email" />
+            </div>
+            <div class="field">
+              <label>Jam Operasional</label>
+              <input type="text" data-bind="general.hours" />
+            </div>
+            <div class="field">
+              <label>Harga Mulai (Badge Hero)</label>
+              <input type="text" data-bind="general.startingPrice" />
+            </div>
+            <div class="field">
+              <label>Catatan Harga Mulai</label>
+              <input type="text" data-bind="general.priceNote" />
+            </div>
+            <div class="field">
+              <label>Wilayah Layanan</label>
+              <input type="text" data-bind="general.serviceArea" />
+            </div>
+            <div class="field field--full">
+              <label>Tagline Footer</label>
+              <textarea rows="2" data-bind="general.footerTagline"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: HERO & MOCKUP -->
+        <section class="panel" id="tab-hero">
+          <div class="panel__head">
+            <h2>Hero Section &amp; Mockup Villa</h2>
+            <p>Atur headline utama, deskripsi, tombol CTA, dan tampilan kartu booking villa di sisi kanan Hero.</p>
+          </div>
+          <div class="card grid-2">
+            <div class="field field--full">
+              <label>Eyebrow Label (Teks Kecil di Atas Judul)</label>
+              <input type="text" data-bind="hero.eyebrow" />
+            </div>
+            <div class="field">
+              <label>Judul Utama — Baris 1 (Putih)</label>
+              <input type="text" data-bind="hero.titleLine1" />
+            </div>
+            <div class="field">
+              <label>Judul Utama — Baris 2 (Emas)</label>
+              <input type="text" data-bind="hero.titleLine2" />
+            </div>
+            <div class="field field--full">
+              <label>Deskripsi Hero</label>
+              <textarea rows="3" data-bind="hero.desc"></textarea>
+            </div>
+            <div class="field">
+              <label>Badge Fitur 1</label>
+              <input type="text" data-bind="hero.pill1" />
+            </div>
+            <div class="field">
+              <label>Badge Fitur 2</label>
+              <input type="text" data-bind="hero.pill2" />
+            </div>
+            <div class="field">
+              <label>Teks Tombol Utama</label>
+              <input type="text" data-bind="hero.ctaPrimary" />
+            </div>
+            <div class="field">
+              <label>Teks Link Sekunder</label>
+              <input type="text" data-bind="hero.ctaSecondary" />
+            </div>
+          </div>
+
+          <div class="card grid-2" style="margin-top: 20px;">
+            <div class="field">
+              <label>Domain di Mockup Browser</label>
+              <input type="text" data-bind="hero.mockupUrl" />
+            </div>
+            <div class="field">
+              <label>Nama Villa di Mockup</label>
+              <input type="text" data-bind="hero.mockupVillaName" />
+            </div>
+            <div class="field">
+              <label>Harga per Malam (Angka, mis. 1200000)</label>
+              <input type="number" data-bind="hero.mockupPrice" step="50000" />
+            </div>
+            <div class="field">
+              <label>Rating &amp; Lokasi (mis. 4,9 · Ubud)</label>
+              <input type="text" data-bind="hero.mockupRating" />
+            </div>
+            <div class="field field--full">
+              <label>Foto Villa Mockup Hero</label>
+              <div class="image-picker">
+                <img id="heroPreviewImg" src="" alt="Preview Hero Villa" class="image-picker__thumb" />
+                <div class="image-picker__controls">
+                  <input type="text" data-bind="hero.mockupImage" id="heroImageInput" placeholder="URL gambar atau upload..." />
+                  <label class="btn btn--outline-gold btn--sm upload-label">
+                    Upload Foto Baru
+                    <input type="file" accept="image/*" class="hidden-file" data-upload-target="hero.mockupImage" data-preview="heroPreviewImg" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PORTFOLIO -->
+        <section class="panel" id="tab-portfolio">
+          <div class="panel__head panel__head--row">
+            <div>
+              <h2>Portofolio Website &amp; Konsep Villa</h2>
+              <p>Tambah, edit, urutkan, hapus, dan unggah thumbnail untuk semua proyek villa Anda.</p>
+            </div>
+            <button type="button" class="btn btn--gold" id="addPortfolioBtn">+ Tambah Portfolio</button>
+          </div>
+
+          <div class="card grid-2" style="margin-bottom: 20px;">
+            <div class="field">
+              <label>Eyebrow Section</label>
+              <input type="text" data-bind="portfolio.eyebrow" />
+            </div>
+            <div class="field">
+              <label>Judul Section</label>
+              <input type="text" data-bind="portfolio.title" />
+            </div>
+            <div class="field field--full">
+              <label>Subjudul Section</label>
+              <textarea rows="2" data-bind="portfolio.subtitle"></textarea>
+            </div>
+          </div>
+
+          <div id="portfolioList" class="repeat-list"></div>
+        </section>
+
+        <!-- TAB 4: PRICING -->
+        <section class="panel" id="tab-pricing">
+          <div class="panel__head panel__head--row">
+            <div>
+              <h2>Paket Harga</h2>
+              <p>Kelola nama paket, harga, label populer, dan daftar fitur (1 baris = 1 poin fitur).</p>
+            </div>
+            <button type="button" class="btn btn--gold" id="addPricingBtn">+ Tambah Paket</button>
+          </div>
+          <div id="pricingList" class="repeat-list"></div>
+        </section>
+
+        <!-- TAB 5: FOUNDER -->
+        <section class="panel" id="tab-founder">
+          <div class="panel__head">
+            <h2>Profil Founder (Zhafran/Rudy)</h2>
+            <p>Edit foto profil, judul dua warna, dan pesan personal untuk calon klien pemilik villa.</p>
+          </div>
+          <div class="card grid-2">
+            <div class="field field--full">
+              <label>Foto Profil Founder</label>
+              <div class="image-picker">
+                <img id="founderPreviewImg" src="" alt="Preview Foto Founder" class="image-picker__thumb image-picker__thumb--portrait" />
+                <div class="image-picker__controls">
+                  <input type="text" data-bind="founder.photo" id="founderPhotoInput" />
+                  <label class="btn btn--outline-gold btn--sm upload-label">
+                    Upload Foto Founder
+                    <input type="file" accept="image/*" class="hidden-file" data-upload-target="founder.photo" data-preview="founderPreviewImg" />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Judul Baris 1 (Hijau Tua)</label>
+              <input type="text" data-bind="founder.title1" />
+            </div>
+            <div class="field">
+              <label>Judul Baris 2 (Aksen Bronze/Emas)</label>
+              <input type="text" data-bind="founder.title2" />
+            </div>
+            <div class="field field--full">
+              <label>Paragraf 1</label>
+              <textarea rows="3" data-bind="founder.p1"></textarea>
+            </div>
+            <div class="field field--full">
+              <label>Paragraf 2</label>
+              <textarea rows="3" data-bind="founder.p2"></textarea>
+            </div>
+            <div class="field">
+              <label>Teks Tombol CTA</label>
+              <input type="text" data-bind="founder.cta" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: FAQ -->
+        <section class="panel" id="tab-faq">
+          <div class="panel__head panel__head--row">
+            <div>
+              <h2>Pertanyaan Umum (FAQ)</h2>
+              <p>Tambah atau perbarui pertanyaan yang paling sering ditanyakan pemilik villa.</p>
+            </div>
+            <button type="button" class="btn btn--gold" id="addFaqBtn">+ Tambah FAQ</button>
+          </div>
+          <div id="faqList" class="repeat-list"></div>
+        </section>
+
+        <!-- TAB 7: CTA & BACKUP -->
+        <section class="panel" id="tab-backup">
+          <div class="panel__head">
+            <h2>Banner CTA Akhir &amp; Backup Data</h2>
+            <p>Ubah ajakan konsultasi di bagian bawah halaman, atau export/import seluruh konfigurasi CMS.</p>
+          </div>
+          <div class="card grid-2" style="margin-bottom: 20px;">
+            <div class="field">
+              <label>Eyebrow Banner CTA</label>
+              <input type="text" data-bind="ctaBanner.eyebrow" />
+            </div>
+            <div class="field">
+              <label>Teks Tombol Banner CTA</label>
+              <input type="text" data-bind="ctaBanner.btn" />
+            </div>
+            <div class="field field--full">
+              <label>Judul Banner CTA</label>
+              <input type="text" data-bind="ctaBanner.title" />
+            </div>
+            <div class="field field--full">
+              <label>Deskripsi Banner CTA</label>
+              <textarea rows="2" data-bind="ctaBanner.desc"></textarea>
+            </div>
+          </div>
+
+          <div class="card backup-actions">
+            <div>
+              <h3>Backup &amp; Pemulihan</h3>
+              <p>Simpan cadangan file JSON atau kembalikan ke konten bawaan awal.</p>
+            </div>
+            <div class="backup-buttons">
+              <button type="button" class="btn btn--outline-gold" id="exportJsonBtn">Export JSON</button>
+              <label class="btn btn--ghost upload-label">
+                Import JSON
+                <input type="file" accept="application/json" class="hidden-file" id="importJsonInput" />
+              </label>
+              <button type="button" class="btn btn--danger-outline" id="resetDefaultBtn">Reset ke Default</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

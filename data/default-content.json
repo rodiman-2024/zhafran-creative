@@ -1,0 +1,269 @@
+{
+  "updatedAt": "2026-12-31T00:00:00.000Z",
+  "general": {
+    "brandMain": "Zhafran",
+    "brandSub": "CREATIVE",
+    "whatsappNumber": "6285801112024",
+    "whatsappDisplay": "0858-0111-2024",
+    "email": "lbkexperiment@gmail.com",
+    "hours": "Senin – Minggu, 09.00 – 21.00 WIB",
+    "serviceArea": "Melayani seluruh Indonesia",
+    "startingPrice": "Rp1.499.000",
+    "priceNote": "sudah termasuk domain & hosting",
+    "footerTagline": "Studio digital spesialis pembuatan website direct booking yang elegan untuk villa, glamping, homestay, dan boutique resort di seluruh Indonesia."
+  },
+  "hero": {
+    "eyebrow": "WEBSITE UNTUK VILLA & PENGINAPAN",
+    "titleLine1": "Terima Booking Langsung,",
+    "titleLine2": "Tanpa Potongan Komisi",
+    "desc": "Tamu bisa booking otomatis di website atau langsung deal via WhatsApp tanpa banyak tanya, karena semua informasi penting sudah diringkas lengkap di dalam website.",
+    "pill1": "Booking otomatis",
+    "pill2": "Booking via WhatsApp",
+    "ctaPrimary": "Konsultasi Gratis via WhatsApp",
+    "ctaSecondary": "Lihat Portofolio",
+    "mockupUrl": "villakamu.com",
+    "mockupImage": "assets/hero-villa.jpg",
+    "mockupVillaName": "Deluxe Garden Villa",
+    "mockupPrice": 1200000,
+    "mockupRating": "4,9 · Ubud"
+  },
+  "portfolio": {
+    "eyebrow": "PORTOFOLIO WEBSITE & KONSEP VILLA",
+    "title": "Portofolio Website & Konsep Villa yang Sudah Kami Bangun",
+    "subtitle": "Kumpulan website live & konsep villa yang dirancang khusus untuk memaksimalkan direct booking tanpa komisi OTA. Klik langsung untuk melihat websitenya.",
+    "items": [
+      {
+        "id": "gabbar",
+        "title": "Gabbar Villa",
+        "domain": "gabbarvilla.my.id",
+        "url": "https://www.gabbarvilla.my.id/",
+        "category": "private",
+        "categoryLabel": "Private Villa",
+        "img": "assets/portfolio-gabbar.jpg",
+        "desc": "Website direct booking elegan untuk private villa dengan galeri fasilitas lengkap dan reservasi instan ke WhatsApp.",
+        "tags": ["Direct Booking", "WhatsApp CTA"],
+        "highlights": [
+          "Tampilan mobile-first yang ringan & cepat dibuka dari iklan maupun Google",
+          "Ringkasan kamar, fasilitas, dan lokasi yang jelas tanpa tamu banyak tanya",
+          "Tombol booking langsung ke WhatsApp tanpa potongan komisi OTA",
+          "Domain resmi gabbarvilla.my.id dengan sertifikat SSL aman"
+        ]
+      },
+      {
+        "id": "miradarma",
+        "title": "Villa Miradarma",
+        "domain": "villamiradarma.my.id",
+        "url": "https://www.villamiradarma.my.id/",
+        "category": "private",
+        "categoryLabel": "Private Villa",
+        "img": "assets/portfolio-ubud.jpg",
+        "desc": "Landing page ramah keluarga untuk Villa Miradarma dengan rincian kamar, lokasi peta, dan tombol booking cepat.",
+        "tags": ["Galeri HD", "Mobile Ready"],
+        "highlights": [
+          "Presentasi visual properti yang rapi & terpercaya",
+          "Informasi tarif, fasilitas utama, dan peta lokasi terintegrasi",
+          "Alur pemesanan langsung via WhatsApp dalam 1 klik",
+          "Siap dibagikan di bio Instagram, Google Maps, dan status WhatsApp"
+        ]
+      },
+      {
+        "id": "griliya",
+        "title": "Vila Griliya SM",
+        "domain": "vilagriliyasm.my.id",
+        "url": "https://www.vilagriliyasm.my.id/",
+        "category": "private",
+        "categoryLabel": "Private Villa",
+        "img": "assets/portfolio-resort.jpg",
+        "desc": "Konsep website modern dan bersih untuk Vila Griliya SM yang memudahkan tamu cek fasilitas serta langsung deal via WA.",
+        "tags": ["Fast Loading", "SEO Lokal"],
+        "highlights": [
+          "Struktur landing page persuasif khusus bisnis penginapan",
+          "Galeri foto beresolusi tinggi yang tetap ringan di jaringan seluler",
+          "Integrasi tombol konsultasi & booking cepat via WhatsApp",
+          "Optimasi struktur halaman untuk pencarian Google lokal"
+        ]
+      },
+      {
+        "id": "hn",
+        "title": "HN Villa Sembalun",
+        "domain": "hnvillasembalun.my.id",
+        "url": "https://www.hnvillasembalun.my.id/",
+        "category": "sembalun",
+        "categoryLabel": "Villa Sembalun",
+        "img": "assets/portfolio-hn.jpg",
+        "desc": "Website hospitality bernuansa sejuk pegunungan Sembalun dengan highlight view bukit & alur booking praktis.",
+        "tags": ["Sembalun", "Direct Booking"],
+        "highlights": [
+          "Menonjolkan panorama alam dan suasana sejuk khas Sembalun",
+          "Detail tipe kamar, kapasitas, dan fasilitas ditampilkan ringkas",
+          "Akses cepat booking WhatsApp langsung ke pengelola villa",
+          "Desain responsif yang nyaman dilihat di HP maupun desktop"
+        ]
+      },
+      {
+        "id": "sakura",
+        "title": "Villa Sakura Sembalun",
+        "domain": "villasakurasembalun.my.id",
+        "url": "https://www.villasakurasembalun.my.id/",
+        "category": "sembalun",
+        "categoryLabel": "Villa Sembalun",
+        "img": "assets/portfolio-sakura.jpg",
+        "desc": "Tampilan visual estetik untuk Villa Sakura Sembalun lengkap dengan katalog unit, harga per malam, dan integrasi Maps.",
+        "tags": ["Sembalun", "WhatsApp Funnel"],
+        "highlights": [
+          "Visual hangat dan estetik sesuai karakter Villa Sakura Sembalun",
+          "Informasi fasilitas, peraturan menginap, dan lokasi Google Maps",
+          "Memudahkan tamu luar kota & wisatawan langsung booking tanpa ragu",
+          "Domain resmi villasakurasembalun.my.id aktif 24 jam"
+        ]
+      },
+      {
+        "id": "dayana",
+        "title": "Dayana Bungalows",
+        "domain": "dayanabungalows.my.id",
+        "url": "https://www.dayanabungalows.my.id/",
+        "category": "bungalow",
+        "categoryLabel": "Bungalow",
+        "img": "assets/portfolio-dayana.jpg",
+        "desc": "Website tropis hangat untuk Dayana Bungalows yang siap menjangkau tamu domestik maupun wisatawan mancanegara.",
+        "tags": ["Bungalow", "Google Maps"],
+        "highlights": [
+          "Menampilkan keunikan arsitektur bungalow dan suasana taman tropis",
+          "Navigasi sederhana agar tamu langsung menemukan informasi penting",
+          "Integrasi WhatsApp direct booking tanpa potongan komisi OTA",
+          "Kecepatan akses tinggi & ramah pencarian Google"
+        ]
+      },
+      {
+        "id": "bale",
+        "title": "Bale Sembalun",
+        "domain": "balesembalun.my.id",
+        "url": "https://www.balesembalun.my.id/",
+        "category": "sembalun",
+        "categoryLabel": "Villa Sembalun",
+        "img": "assets/portfolio-bale.jpg",
+        "desc": "Konsep website boutique retreat bernuansa kearifan lokal Sembalun dengan fokus pengalaman menginap yang menenangkan.",
+        "tags": ["Eco Retreat", "Direct Booking"],
+        "highlights": [
+          "Nuansa editorial tenang yang mencerminkan karakter Bale Sembalun",
+          "Galeri kamar, ruang santai, dan pemandangan sekitar yang menggugah",
+          "Alur pemesanan langsung via WhatsApp dengan pesan siap kirim",
+          "Meningkatkan citra premium properti di mata calon tamu"
+        ]
+      },
+      {
+        "id": "alin",
+        "title": "Villa Alin Sembalun",
+        "domain": "villaalinsembalun.my.id",
+        "url": "https://www.villaalinsembalun.my.id/",
+        "category": "sembalun",
+        "categoryLabel": "Villa Sembalun",
+        "img": "assets/portfolio-cabin.jpg",
+        "desc": "Landing page penginapan strategis di Sembalun dengan ringkasan fasilitas, foto kamar jelas, dan reservasi 1-klik ke WA.",
+        "tags": ["Sembalun", "1-Klik WhatsApp"],
+        "highlights": [
+          "Ringkasan lengkap fasilitas & keunggulan lokasi di Sembalun",
+          "Desain responsif yang rapi saat dibuka dari Instagram maupun Google Maps",
+          "Tombol booking WhatsApp langsung masuk ke pemilik/admin villa",
+          "Siap menerima reservasi langsung 24/7 tanpa potongan komisi"
+        ]
+      }
+    ]
+  },
+  "pricing": [
+    {
+      "id": "starter",
+      "name": "Starter Villa",
+      "for": "Cocok untuk 1 unit villa, homestay, atau cabin.",
+      "price": "Rp1.499.000",
+      "period": "/ tahun pertama",
+      "featured": false,
+      "badge": "",
+      "ctaText": "Pilih Paket Ini",
+      "features": [
+        "Landing page eksklusif 1 properti",
+        "Tombol & form booking langsung ke WhatsApp",
+        "Galeri foto, fasilitas & integrasi Google Maps",
+        "Gratis Domain (.com / .my.id) & Hosting 1 tahun",
+        "SSL HTTPS aman & mobile friendly",
+        "Estimasi pengerjaan 3–4 hari kerja"
+      ]
+    },
+    {
+      "id": "signature",
+      "name": "Signature Hospitality",
+      "for": "Ideal untuk villa multi-kamar, glamping & boutique hotel.",
+      "price": "Rp2.999.000",
+      "period": "/ tahun pertama",
+      "featured": true,
+      "badge": "Paling Populer",
+      "ctaText": "Pilih Paket Ini",
+      "features": [
+        "Website multi-halaman (hingga 5 tipe kamar/unit)",
+        "Form booking otomatis + hitung total malam & harga",
+        "Kalender ketersediaan kamar (update mudah)",
+        "Fitur Multi-Bahasa (Indonesia & English)",
+        "Optimasi SEO Google Lokal & Google Business",
+        "Gratis Domain .com, Hosting 1 tahun & revisi 3x"
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "Custom Resort & Group",
+      "for": "Untuk manajemen properti, banyak villa, atau resort.",
+      "price": "Rp5.499.000",
+      "period": "/ mulai dari",
+      "featured": false,
+      "badge": "",
+      "ctaText": "Diskusi Kebutuhan",
+      "features": [
+        "Desain 100% custom untuk multi-properti",
+        "Integrasi Payment Gateway (QRIS, VA, Kartu Kredit)",
+        "Sinkronisasi iCal dengan Airbnb & Booking.com",
+        "Dashboard admin ubah harga, promo & blokir tanggal",
+        "Email konfirmasi reservasi otomatis ke tamu",
+        "Support prioritas & maintenance 3 bulan"
+      ]
+    }
+  ],
+  "founder": {
+    "photo": "assets/founder-zhafran.jpg",
+    "title1": "Anda Merawat Tamu,",
+    "title2": "Saya Bantu Menarik Tamu Baru",
+    "p1": "Halo, saya Zhafran/Rudy. Mengelola villa sudah cukup menyita waktu Anda. Urusan website, desain, hingga alur pemesanan tamu, biar saya yang tangani sepenuhnya.",
+    "p2": "Fokus saya satu: membantu calon tamu merasa yakin dan menghubungi Anda lewat WhatsApp untuk memesan. Anda cukup fokus pada pelayanan terbaik bagi tamu.",
+    "cta": "Konsultasi Gratis via WhatsApp"
+  },
+  "faq": [
+    {
+      "q": "Apakah harga sudah termasuk domain dan hosting?",
+      "a": "Ya, semua paket sudah termasuk domain pilihan Anda (misalnya namavilla.com) dan hosting cepat untuk 1 tahun pertama beserta sertifikat keamanan SSL (HTTPS). Anda tidak perlu pusing membeli layanan terpisah."
+    },
+    {
+      "q": "Apakah saya tetap bisa memakai Airbnb / Traveloka sambil punya website sendiri?",
+      "a": "Tentu saja! Website sendiri justru melengkapi OTA Anda. Tamu yang menemukan villa Anda lewat Instagram, TikTok, Google Maps, atau tamu repeat order dapat diarahkan untuk booking langsung di website agar Anda hemat 15–20% komisi."
+    },
+    {
+      "q": "Berapa lama proses pembuatan website sampai siap online?",
+      "a": "Untuk paket Starter Villa rata-rata selesai dalam 3–4 hari kerja sejak materi (foto & info harga) diterima. Untuk paket Signature Hospitality sekitar 5–7 hari kerja, sedangkan Custom Resort menyesuaikan kelengkapan fitur."
+    },
+    {
+      "q": "Bagaimana jika nanti saya ingin mengubah harga atau foto villa?",
+      "a": "Sangat mudah. Anda akan mendapatkan panduan singkat untuk memperbarui harga/foto sendiri, atau cukup kirim pesan ke WhatsApp tim ZhafranCreative jika ingin kami bantu update secara praktis."
+    },
+    {
+      "q": "Berapa biaya perpanjangan di tahun berikutnya?",
+      "a": "Di tahun berikutnya Anda hanya perlu memperpanjang domain dan hosting saja (mulai sekitar Rp450.000 – Rp650.000 per tahun), tanpa biaya komisi per booking sedikit pun."
+    },
+    {
+      "q": "Bagaimana sistem pembayarannya?",
+      "a": "Cukup DP 50% di awal untuk memulai desain dan pendaftaran domain, lalu pelunasan 50% setelah website selesai Anda review dan siap dipublikasikan secara penuh."
+    }
+  ],
+  "ctaBanner": {
+    "eyebrow": "MULAI HARI INI",
+    "title": "Siap Terima Booking Langsung untuk Villa Anda?",
+    "desc": "Konsultasi gratis tanpa komitmen. Ceritakan konsep villa atau penginapan Anda, dan kami bantu rekomendasikan desain serta fitur terbaiknya.",
+    "btn": "Chat WhatsApp Sekarang"
+  }
+}

@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function () {
-  const WA_NUMBER = "6285801112024";
+  let WA_NUMBER = "6285801112024";
 
   /* ------------------------------------------------------------------------
      1. Sticky Navbar & Mobile Menu
@@ -42,7 +42,7 @@
   const checkinOptions = ["12 Jan", "18 Jan", "24 Jan", "2 Feb"];
   const nightsOptions = [2, 3, 4, 5];
   const guestOptions = [2, 3, 4, 6];
-  const NIGHTLY_RATE = 1200000;
+  let NIGHTLY_RATE = 1200000;
 
   let checkinIdx = 0;
   let nightsIdx = 0;
@@ -862,4 +862,344 @@
       langSwitchBtn.setAttribute("aria-expanded", "false");
     }
   });
+
+  /* ------------------------------------------------------------------------
+     8. Live CMS Hydration (Loads published edits from /api/content)
+     ------------------------------------------------------------------------ */
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applyCmsContent(data) {
+    if (!data || typeof data !== "object") return;
+
+    const g = data.general || {};
+    const h = data.hero || {};
+    const f = data.founder || {};
+    const cta = data.ctaBanner || {};
+
+    // 1. General & Contact
+    if (g.whatsappNumber) {
+      const cleanWa = String(g.whatsappNumber).replace(/[^0-9]/g, "");
+      if (cleanWa) {
+        WA_NUMBER = cleanWa;
+        document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => {
+          a.href = a.href.replace(/wa\.me\/[0-9]+/, `wa.me/${WA_NUMBER}`);
+        });
+      }
+    }
+
+    if (g.brandMain) {
+      document.querySelectorAll(".brand__name").forEach((el) => (el.textContent = g.brandMain));
+    }
+    if (g.brandSub) {
+      document.querySelectorAll(".brand__sub").forEach((el) => (el.textContent = g.brandSub));
+    }
+    if (g.startingPrice) {
+      const el = document.querySelector(".price-strip__value");
+      if (el) el.textContent = g.startingPrice;
+    }
+    if (g.priceNote) {
+      translations.id["hero.priceNote"] = g.priceNote;
+      const el = document.querySelector('[data-i18n="hero.priceNote"]');
+      if (el && currentLang === "id") el.textContent = g.priceNote;
+    }
+    if (g.whatsappDisplay) {
+      const ctaWa = document.querySelector(".cta-banner__actions span.cta-banner__phone");
+      if (ctaWa) ctaWa.textContent = `WhatsApp: ${g.whatsappDisplay}`;
+      const footerWa = document.querySelector('.footer__col a[href*="wa.me/"]');
+      if (footerWa) footerWa.textContent = `WhatsApp: +62 ${g.whatsappDisplay.replace(/^0/, "")}`;
+    }
+    if (g.email) {
+      document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+        a.href = `mailto:${g.email}`;
+        a.textContent = `Email: ${g.email}`;
+      });
+    }
+    if (g.hours) {
+      translations.id["footer.hours"] = g.hours;
+      const el = document.querySelector('[data-i18n="footer.hours"]');
+      if (el && currentLang === "id") el.textContent = g.hours;
+    }
+    if (g.serviceArea) {
+      translations.id["footer.serviceArea"] = g.serviceArea;
+      const el = document.querySelector('[data-i18n="footer.serviceArea"]');
+      if (el && currentLang === "id") el.textContent = g.serviceArea;
+    }
+    if (g.footerTagline) {
+      translations.id["footer.tagline"] = g.footerTagline;
+      const el = document.querySelector('[data-i18n="footer.tagline"]');
+      if (el && currentLang === "id") el.textContent = g.footerTagline;
+    }
+
+    // 2. Hero & Mockup
+    const heroMap = [
+      ["hero.eyebrow", h.eyebrow],
+      ["hero.titleLine1", h.titleLine1],
+      ["hero.titleLine2", h.titleLine2],
+      ["hero.desc", h.desc],
+      ["hero.pill1", h.pill1],
+      ["hero.pill2", h.pill2],
+      ["hero.ctaPrimary", h.ctaPrimary],
+      ["hero.ctaSecondary", h.ctaSecondary],
+    ];
+    heroMap.forEach(([key, val]) => {
+      if (!val) return;
+      translations.id[key] = val;
+      if (currentLang === "id") {
+        document.querySelectorAll(`[data-i18n="${key}"]`).forEach((el) => (el.textContent = val));
+      }
+    });
+
+    if (h.mockupUrl) {
+      const el = document.querySelector(".browser-mockup__url");
+      if (el) el.textContent = h.mockupUrl;
+    }
+    if (h.mockupImage) {
+      const el = document.querySelector(".mockup-photo");
+      if (el) el.src = h.mockupImage;
+    }
+    if (h.mockupVillaName) {
+      const el = document.querySelector(".mockup-title");
+      if (el) el.textContent = h.mockupVillaName;
+    }
+    if (h.mockupPrice && Number(h.mockupPrice) > 0) {
+      NIGHTLY_RATE = Number(h.mockupPrice);
+      const el = document.querySelector(".mockup-price span");
+      if (el) el.textContent = formatRupiah(NIGHTLY_RATE);
+    }
+    if (h.mockupRating) {
+      const el = document.querySelector(".mockup-rating span");
+      if (el) el.textContent = h.mockupRating;
+    }
+
+    // 3. Portfolio Dynamic Render
+    if (data.portfolio && Array.isArray(data.portfolio.items)) {
+      if (data.portfolio.eyebrow) {
+        translations.id["portfolio.eyebrow"] = data.portfolio.eyebrow;
+        const el = document.querySelector('[data-i18n="portfolio.eyebrow"]');
+        if (el) el.textContent = data.portfolio.eyebrow;
+      }
+      if (data.portfolio.title) {
+        translations.id["portfolio.title"] = data.portfolio.title;
+        const el = document.querySelector('[data-i18n="portfolio.title"]');
+        if (el) el.textContent = data.portfolio.title;
+      }
+      if (data.portfolio.subtitle) {
+        translations.id["portfolio.subtitle"] = data.portfolio.subtitle;
+        const el = document.querySelector('[data-i18n="portfolio.subtitle"]');
+        if (el) el.textContent = data.portfolio.subtitle;
+      }
+
+      const items = data.portfolio.items;
+      const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+      if (allBtn) {
+        translations.id["portfolio.fAll"] = `Semua (${items.length})`;
+        translations.en["portfolio.fAll"] = `All (${items.length})`;
+        allBtn.textContent = currentLang === "id" ? `Semua (${items.length})` : `All (${items.length})`;
+      }
+
+      // Sync modal lookup map
+      Object.keys(projectData).forEach((k) => delete projectData[k]);
+      items.forEach((item) => {
+        projectData[item.id] = {
+          domain: item.domain || "",
+          url: item.url || "#",
+          title: item.title || "Villa",
+          img: item.img || "assets/portfolio-gabbar.jpg",
+          desc: { id: item.desc || "", en: item.desc || "" },
+          highlights: {
+            id: Array.isArray(item.highlights) ? item.highlights : [],
+            en: Array.isArray(item.highlights) ? item.highlights : [],
+          },
+        };
+      });
+
+      const grid = document.querySelector(".portfolio-grid");
+      if (grid) {
+        grid.innerHTML = items
+          .map(
+            (item) => `
+          <article class="portfolio-card reveal is-visible" data-category="${escapeHtml(item.category || "private")}">
+            <a href="${escapeHtml(item.url || "#")}" target="_blank" rel="noopener noreferrer" class="portfolio-card__browser" aria-label="Kunjungi ${escapeHtml(item.title)}">
+              <div class="mini-browser-bar">
+                <span class="dot dot--terra"></span>
+                <span class="dot dot--gold"></span>
+                <span class="dot dot--forest"></span>
+                <span class="mini-browser-bar__url">${escapeHtml(item.domain)}</span>
+              </div>
+              <div class="portfolio-card__img-wrap">
+                <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+                <span class="portfolio-card__tag">${escapeHtml(item.categoryLabel || "Villa")}</span>
+              </div>
+            </a>
+            <div class="portfolio-card__body">
+              <h3 class="portfolio-card__title">${escapeHtml(item.title)}</h3>
+              <p class="portfolio-card__desc">${escapeHtml(item.desc)}</p>
+              <div class="portfolio-card__meta">
+                ${(item.tags || []).map((t) => `<span>${escapeHtml(t)}</span>`).join("")}
+              </div>
+              <div class="portfolio-card__actions">
+                <a href="${escapeHtml(item.url || "#")}" target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--xs">
+                  ${currentLang === "id" ? "Kunjungi Web &#8599;" : "Visit Site &#8599;"}
+                </a>
+                <button type="button" class="btn btn--outline-gold btn--xs portfolio-preview-btn" data-project="${escapeHtml(item.id)}">
+                  ${currentLang === "id" ? "Detail" : "Details"}
+                </button>
+              </div>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        // Re-bind filter and modal buttons
+        const freshCards = grid.querySelectorAll(".portfolio-card");
+        const activeFilterBtn = document.querySelector(".filter-btn.is-active");
+        const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : "all";
+        freshCards.forEach((card) => {
+          const match = activeFilter === "all" || card.dataset.category === activeFilter;
+          card.classList.toggle("is-hidden", !match);
+        });
+
+        filterBtns.forEach((btn) => {
+          btn.onclick = () => {
+            filterBtns.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            const filter = btn.dataset.filter;
+            grid.querySelectorAll(".portfolio-card").forEach((card) => {
+              const match = filter === "all" || card.dataset.category === filter;
+              card.classList.toggle("is-hidden", !match);
+            });
+          };
+        });
+
+        grid.querySelectorAll(".portfolio-preview-btn").forEach((btn) => {
+          btn.addEventListener("click", () => openModal(btn.dataset.project));
+        });
+      }
+    }
+
+    // 4. Pricing Dynamic Render
+    if (Array.isArray(data.pricing) && data.pricing.length > 0) {
+      const pricingGrid = document.querySelector(".pricing-grid");
+      if (pricingGrid) {
+        pricingGrid.innerHTML = data.pricing
+          .map((pkg) => {
+            const msg = encodeURIComponent(
+              `Halo ZhafranCreative, saya tertarik dengan paket ${pkg.name} (${pkg.price}).`
+            );
+            const btnClass = pkg.featured ? "btn btn--gold btn--full btn--glow" : "btn btn--outline-gold btn--full";
+            return `
+              <article class="pricing-card ${pkg.featured ? "pricing-card--featured" : ""} reveal is-visible">
+                ${pkg.badge ? `<span class="pricing-card__badge">${escapeHtml(pkg.badge)}</span>` : ""}
+                <div class="pricing-card__head">
+                  <span class="pricing-card__tier">${escapeHtml(pkg.name)}</span>
+                  <p class="pricing-card__for">${escapeHtml(pkg.for)}</p>
+                  <div class="pricing-card__price">
+                    <strong>${escapeHtml(pkg.price)}</strong>
+                    <span>${escapeHtml(pkg.period)}</span>
+                  </div>
+                </div>
+                <ul class="pricing-card__list">
+                  ${(pkg.features || []).map((feat) => `<li>${escapeHtml(feat)}</li>`).join("")}
+                </ul>
+                <a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener noreferrer" class="${btnClass}">
+                  ${escapeHtml(pkg.ctaText || "Pilih Paket Ini")}
+                </a>
+              </article>`;
+          })
+          .join("");
+      }
+    }
+
+    // 5. Founder Section
+    if (f.photo) {
+      const img = document.querySelector(".founder-card__img");
+      if (img) img.src = f.photo;
+    }
+    const founderMap = [
+      ["founder.title1", f.title1],
+      ["founder.title2", f.title2],
+      ["founder.p1", f.p1],
+      ["founder.p2", f.p2],
+      ["founder.cta", f.cta],
+    ];
+    founderMap.forEach(([key, val]) => {
+      if (!val) return;
+      translations.id[key] = val;
+      if (currentLang === "id") {
+        document.querySelectorAll(`[data-i18n="${key}"]`).forEach((el) => (el.textContent = val));
+      }
+    });
+
+    // 6. FAQ Dynamic Render
+    if (Array.isArray(data.faq) && data.faq.length > 0) {
+      const faqList = document.querySelector(".faq-list");
+      if (faqList) {
+        faqList.innerHTML = data.faq
+          .map(
+            (item, idx) => `
+          <div class="faq-item ${idx === 0 ? "is-open" : ""} reveal is-visible">
+            <button type="button" class="faq-item__q" aria-expanded="${idx === 0 ? "true" : "false"}">
+              <span>${escapeHtml(item.q)}</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__a">
+              <p>${escapeHtml(item.a)}</p>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        const freshFaqItems = faqList.querySelectorAll(".faq-item");
+        freshFaqItems.forEach((item) => {
+          const btn = item.querySelector(".faq-item__q");
+          btn.addEventListener("click", () => {
+            const isOpen = item.classList.contains("is-open");
+            freshFaqItems.forEach((other) => {
+              other.classList.remove("is-open");
+              other.querySelector(".faq-item__q").setAttribute("aria-expanded", "false");
+            });
+            if (!isOpen) {
+              item.classList.add("is-open");
+              btn.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+      }
+    }
+
+    // 7. CTA Banner
+    const ctaMap = [
+      ["ctaBanner.eyebrow", cta.eyebrow],
+      ["ctaBanner.title", cta.title],
+      ["ctaBanner.desc", cta.desc],
+      ["ctaBanner.btn", cta.btn],
+    ];
+    ctaMap.forEach(([key, val]) => {
+      if (!val) return;
+      translations.id[key] = val;
+      if (currentLang === "id") {
+        document.querySelectorAll(`[data-i18n="${key}"]`).forEach((el) => (el.textContent = val));
+      }
+    });
+  }
+
+  async function hydrateFromCms() {
+    if (window.location.protocol === "file:") return;
+    try {
+      const res = await fetch("/api/content", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      applyCmsContent(data);
+    } catch {
+      // Static fallback already rendered
+    }
+  }
+
+  hydrateFromCms();
 })();

@@ -1738,6 +1738,21 @@ button {
   padding-top: 24px;
   font-size: 0.84rem;
   color: rgba(185, 200, 191, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer__admin-link {
+  font-size: 0.78rem;
+  color: rgba(211, 178, 111, 0.62);
+  transition: color 0.2s ease;
+}
+
+.footer__admin-link:hover {
+  color: var(--gold-light);
 }
 
 /* ==========================================================================
