@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZhafranCreative — Website Premium untuk Villa &amp; Penginapan</title>
+  <meta
+    name="description"
+    content="ZhafranCreative membantu pemilik villa, glamping, dan boutique resort menerima booking langsung tanpa potongan komisi OTA. Mulai Rp1.499.000 sudah termasuk domain & hosting."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="ZhafranCreative Beranda">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M24 6C20 14 20 22 24 26C28 22 28 14 24 6Z"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9.5 34.5C17.5 33.5 23 29.5 24 26C19 25 12 27.5 9.5 34.5Z"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M38.5 34.5C36 27.5 29 25 24 26C25 29.5 30.5 33.5 38.5 34.5Z"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="24" cy="26" r="2.2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Zhafran</span>
+          <span class="brand__sub">CREATIVE</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#layanan" class="nav__link" data-i18n="nav.services">Layanan</a>
+        <a href="#portfolio" class="nav__link" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#proses" class="nav__link" data-i18n="nav.process">Proses</a>
+        <a href="#harga" class="nav__link" data-i18n="nav.pricing">Harga</a>
+        <a href="#faq" class="nav__link" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="lang-switch" id="langSwitch">
+          <button
+            type="button"
+            class="lang-switch__btn"
+            id="langSwitchBtn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+          >
+            <span id="currentLangLabel">ID</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="lang-switch__menu" id="langSwitchMenu" role="listbox">
+            <button type="button" class="lang-switch__option is-active" data-lang="id">ID — Indonesia</button>
+            <button type="button" class="lang-switch__option" data-lang="en">EN — English</button>
+          </div>
+        </div>
+
+        <a
+          href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20ingin%20konsultasi%20gratis%20pembuatan%20website%20untuk%20villa%2Fpenginapan%20saya."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline-gold btn--sm"
+        >
+          <svg class="icon-wa" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span data-i18n="nav.cta">Konsultasi Gratis</span>
+        </a>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container mobile-menu__inner">
+        <a href="#layanan" class="mobile-menu__link" data-i18n="nav.services">Layanan</a>
+        <a href="#portfolio" class="mobile-menu__link" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#proses" class="mobile-menu__link" data-i18n="nav.process">Proses</a>
+        <a href="#harga" class="mobile-menu__link" data-i18n="nav.pricing">Harga</a>
+        <a href="#faq" class="mobile-menu__link" data-i18n="nav.faq">FAQ</a>
+        <a
+          href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20ingin%20konsultasi%20gratis%20pembuatan%20website%20untuk%20villa%2Fpenginapan%20saya."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--gold mobile-menu__cta"
+          data-i18n="hero.ctaPrimary"
+        >
+          Konsultasi Gratis via WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+      <div class="hero__rings" aria-hidden="true"></div>
+      <div class="container hero__container">
+        <!-- Left Content -->
+        <div class="hero__content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__line"></span>
+            <span data-i18n="hero.eyebrow">WEBSITE UNTUK VILLA &amp; PENGINAPAN</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span data-i18n="hero.titleLine1">Terima Booking Langsung,</span>
+            <span class="text-gold" data-i18n="hero.titleLine2">Tanpa Potongan Komisi</span>
+          </h1>
+
+          <p class="hero__desc" data-i18n="hero.desc">
+            Tamu bisa booking otomatis di website atau langsung deal via WhatsApp tanpa banyak tanya, karena semua informasi penting sudah diringkas lengkap di dalam website.
+          </p>
+
+          <div class="hero__pills">
+            <span class="feature-pill">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8" />
+                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M9 15L11 17L15 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-i18n="hero.pill1">Booking otomatis</span>
+            </span>
+
+            <span class="feature-pill">
+              <svg class="icon-wa-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span data-i18n="hero.pill2">Booking via WhatsApp</span>
+            </span>
+          </div>
+
+          <div class="hero__actions">
+            <a
+              href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20tertarik%20membuat%20website%20booking%20langsung%20untuk%20villa%2Fpenginapan%20saya."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--gold btn--lg btn--glow"
+            >
+              <svg class="icon-wa" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span data-i18n="hero.ctaPrimary">Konsultasi Gratis via WhatsApp</span>
+            </a>
+
+            <a href="#portfolio" class="link-serif" data-i18n="hero.ctaSecondary">Lihat Portofolio</a>
+          </div>
+
+          <div class="price-strip">
+            <div class="price-strip__amount">
+              <span class="price-strip__label" data-i18n="hero.priceFrom">Mulai</span>
+              <strong class="price-strip__value">Rp1.499.000</strong>
+            </div>
+            <div class="price-strip__divider" aria-hidden="true"></div>
+            <div class="price-strip__note">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+                <path d="M3.6 9H20.4M3.6 15H20.4M12 3C14.5 5.6 15.8 8.7 15.8 12C15.8 15.3 14.5 18.4 12 21C9.5 18.4 8.2 15.3 8.2 12C8.2 8.7 9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <span data-i18n="hero.priceNote">sudah termasuk domain &amp; hosting</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Browser Mockup -->
+        <div class="hero__visual reveal reveal--delay">
+          <div class="browser-mockup">
+            <div class="browser-mockup__bar">
+              <div class="browser-mockup__dots" aria-hidden="true">
+                <span class="dot dot--terra"></span>
+                <span class="dot dot--gold"></span>
+                <span class="dot dot--forest"></span>
+              </div>
+              <div class="browser-mockup__url">villakamu.com</div>
+            </div>
+
+            <div class="browser-mockup__body">
+              <div class="mockup-photo-wrap">
+                <img
+                  src="assets/hero-villa.jpg"
+                  alt="Deluxe Garden Villa — Contoh tampilan website villa buatan ZhafranCreative"
+                  class="mockup-photo"
+                />
+
+                <!-- Floating WhatsApp Toast -->
+                <div class="floating-wa-card">
+                  <div class="floating-wa-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </div>
+                  <div class="floating-wa-card__text">
+                    <strong data-i18n="mockup.waTitle">Tamu chat langsung</strong>
+                    <span data-i18n="mockup.waSub">Via WhatsApp Anda</span>
+                  </div>
+                </div>
+
+                <!-- Rating Pill -->
+                <div class="mockup-rating">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M10 2.2L12.35 6.96L17.6 7.72L13.8 11.42L14.7 16.65L10 14.18L5.3 16.65L6.2 11.42L2.4 7.72L7.65 6.96L10 2.2Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>4,9 &middot; Ubud</span>
+                </div>
+              </div>
+
+              <div class="mockup-details">
+                <div class="mockup-header">
+                  <h2 class="mockup-title">Deluxe Garden Villa</h2>
+                  <p class="mockup-price">
+                    <span>Rp1.200.000</span>
+                    <small data-i18n="mockup.perNight">/ malam</small>
+                  </p>
+                </div>
+
+                <div class="mockup-booking-grid">
+                  <button type="button" class="mockup-field" id="checkinField" title="Klik untuk ganti tanggal">
+                    <span class="mockup-field__label" data-i18n="mockup.checkin">Check-in</span>
+                    <strong class="mockup-field__val" id="checkinVal">12 Jan</strong>
+                  </button>
+                  <button type="button" class="mockup-field" id="checkoutField" title="Klik untuk tambah malam">
+                    <span class="mockup-field__label" data-i18n="mockup.checkout">Check-out</span>
+                    <strong class="mockup-field__val" id="checkoutVal">14 Jan</strong>
+                  </button>
+                  <button type="button" class="mockup-field" id="guestsField" title="Klik untuk ubah jumlah tamu">
+                    <span class="mockup-field__label" data-i18n="mockup.guests">Tamu</span>
+                    <strong class="mockup-field__val" id="guestsVal">2 orang</strong>
+                  </button>
+                </div>
+
+                <button type="button" class="mockup-submit" id="mockupBookBtn" data-i18n="mockup.cta">
+                  Booking sekarang
+                </button>
+
+                <div class="mockup-feedback" id="mockupFeedback" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST STRIP ================= -->
+    <section class="stats-band">
+      <div class="container stats-band__grid">
+        <div class="stat-item reveal">
+          <strong class="stat-item__value">0%</strong>
+          <span class="stat-item__label" data-i18n="stats.s1">Potongan Komisi OTA</span>
+        </div>
+        <div class="stat-item reveal">
+          <strong class="stat-item__value" data-i18n="stats.s2Val">3–7 Hari</strong>
+          <span class="stat-item__label" data-i18n="stats.s2">Website Siap Live</span>
+        </div>
+        <div class="stat-item reveal">
+          <strong class="stat-item__value">100%</strong>
+          <span class="stat-item__label" data-i18n="stats.s3">Mobile &amp; SEO Friendly</span>
+        </div>
+        <div class="stat-item reveal">
+          <strong class="stat-item__value" data-i18n="stats.s4Val">Gratis</strong>
+          <span class="stat-item__label" data-i18n="stats.s4">Domain &amp; Hosting Tahun 1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAYANAN & KALKULATOR KOMISI ================= -->
+    <section class="section section--ivory" id="layanan">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow__line"></span>
+            <span data-i18n="services.eyebrow">FITUR &amp; LAYANAN UNGGULAN</span>
+          </div>
+          <h2 class="section-title" data-i18n="services.title">
+            Semua yang Dibutuhkan Villa Anda untuk Mengubah Pengunjung Menjadi Tamu
+          </h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Dirancang khusus untuk karakter bisnis hospitality — elegan di mata turis lokal maupun mancanegara, dan praktis untuk operasional harian Anda.
+          </p>
+        </div>
+
+        <!-- Commission Savings Calculator -->
+        <div class="savings-card reveal">
+          <div class="savings-card__left">
+            <span class="badge-soft" data-i18n="calc.badge">Simulasi Penghematan Komisi</span>
+            <h3 class="savings-card__title" data-i18n="calc.title">
+              Berapa Besar Komisi OTA yang Bisa Anda Hemat Setiap Tahun?
+            </h3>
+            <p class="savings-card__desc" data-i18n="calc.desc">
+              Geser estimasi omzet booking bulanan villa Anda untuk melihat berapa banyak profit yang hilang jika 100% bergantung pada komisi OTA (rata-rata 18%).
+            </p>
+
+            <div class="slider-wrap">
+              <div class="slider-head">
+                <label for="revenueSlider" data-i18n="calc.sliderLabel">Omzet Booking / Bulan</label>
+                <strong id="monthlyRevenueDisplay">Rp30.000.000</strong>
+              </div>
+              <input
+                type="range"
+                id="revenueSlider"
+                min="10"
+                max="150"
+                step="5"
+                value="30"
+                aria-label="Estimasi omzet bulanan dalam juta rupiah"
+              />
+              <div class="slider-ticks">
+                <span>Rp10 jt</span>
+                <span>Rp50 jt</span>
+                <span>Rp100 jt</span>
+                <span>Rp150 jt</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="savings-card__right">
+            <div class="savings-metric savings-metric--muted">
+              <span data-i18n="calc.otaLoss">Potongan OTA (~18% / tahun)</span>
+              <strong id="otaLossDisplay">Rp64.800.000</strong>
+            </div>
+            <div class="savings-metric savings-metric--highlight">
+              <span data-i18n="calc.directSave">Profit Kembali ke Kantong Anda</span>
+              <strong id="directSaveDisplay">+Rp64.800.000 / tahun</strong>
+              <small data-i18n="calc.roiNote">Investasi website mulai Rp1,49 juta — balik modal bahkan dari 1–2 booking langsung.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Service Feature Cards -->
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" stroke-width="1.7" />
+                <path d="M8 2V6M16 2V6M3 10H21M9 15L11 17L15 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.c1Title">Booking Otomatis &amp; WhatsApp</h3>
+            <p class="service-card__desc" data-i18n="services.c1Desc">
+              Tamu memilih tanggal check-in, check-out, dan jumlah orang, lalu detail reservasi langsung masuk ke WhatsApp atau email Anda secara rapi.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.c2Title">Desain Mewah Khas Hospitality</h3>
+            <p class="service-card__desc" data-i18n="services.c2Desc">
+              Tampilan visual bergaya boutique resort yang meningkatkan kepercayaan tamu dan membuat properti Anda tampil sekelas hotel bintang lima.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="8.5" cy="10" r="1.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M21 16L16 11L11 16L8 13L3 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.c3Title">Galeri &amp; Detail Fasilitas Lengkap</h3>
+            <p class="service-card__desc" data-i18n="services.c3Desc">
+              Tampilkan foto kamar, kolam renang, kapasitas, peraturan menginap, hingga peta lokasi agar tamu siap deal tanpa tanya berulang-ulang.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+                <path d="M3.6 9H20.4M3.6 15H20.4M12 3C14.5 5.6 15.8 8.7 15.8 12C15.8 15.3 14.5 18.4 12 21C9.5 18.4 8.2 15.3 8.2 12C8.2 8.7 9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.c4Title">Dukungan Multi-Bahasa (ID / EN)</h3>
+            <p class="service-card__desc" data-i18n="services.c4Desc">
+              Siap menjangkau wisatawan domestik maupun turis mancanegara dengan tombol ganti bahasa Indonesia dan Inggris yang instan.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21C16 17.5 19 14.1 19 10A7 7 0 1 0 5 10C5 14.1 8 17.5 12 21Z" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.c5Title">SEO Google &amp; Google Maps</h3>
+            <p class="service-card__desc" data-i18n="services.c5Desc">
+              Struktur website cepat dan teroptimasi agar nama villa Anda mudah ditemukan saat calon tamu mencari penginapan di Google Search &amp; Maps.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12H20M4 12L8 8M4 12L8 16M20 12L16 8M20 12L16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.c6Title">Sinkronisasi Kalender &amp; iCal</h3>
+            <p class="service-card__desc" data-i18n="services.c6Desc">
+              Cegah double booking! Ketersediaan tanggal dapat dihubungkan dengan kalender Airbnb, Booking.com, atau dikelola mudah lewat HP.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTFOLIO SECTION ================= -->
+    <section class="section section--emerald" id="portfolio">
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head section-head--light reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__line"></span>
+            <span data-i18n="portfolio.eyebrow">CONTOH HASIL &amp; PORTFOLIO</span>
+          </div>
+          <h2 class="section-title section-title--light" data-i18n="portfolio.title">
+            Desain Website yang Membuat Tamu Langsung Jatuh Hati
+          </h2>
+          <p class="section-subtitle section-subtitle--light" data-i18n="portfolio.subtitle">
+            Setiap proyek kami racik sesuai karakter arsitektur dan suasana unik properti Anda — bukan template pasaran.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori portfolio">
+          <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="portfolio.fAll">Semua</button>
+          <button type="button" class="filter-btn" data-filter="villa" data-i18n="portfolio.fVilla">Villa Bali</button>
+          <button type="button" class="filter-btn" data-filter="glamping" data-i18n="portfolio.fGlamping">Glamping &amp; Cabin</button>
+          <button type="button" class="filter-btn" data-filter="resort" data-i18n="portfolio.fResort">Boutique Resort</button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="portfolio-grid">
+          <!-- Card 1 -->
+          <article class="portfolio-card reveal" data-category="villa">
+            <div class="portfolio-card__browser">
+              <div class="mini-browser-bar">
+                <span class="dot dot--terra"></span>
+                <span class="dot dot--gold"></span>
+                <span class="dot dot--forest"></span>
+                <span class="mini-browser-bar__url">svaraubud.com</span>
+              </div>
+              <div class="portfolio-card__img-wrap">
+                <img src="assets/portfolio-ubud.jpg" alt="Svara Ubud Sanctuary — Website Villa Bali" loading="lazy" />
+                <span class="portfolio-card__tag">Villa Bali</span>
+              </div>
+            </div>
+            <div class="portfolio-card__body">
+              <h3 class="portfolio-card__title">Svara Ubud Sanctuary</h3>
+              <p class="portfolio-card__desc" data-i18n="portfolio.p1Desc">
+                Website direct booking untuk private pool villa di Ubud dengan kalkulator harga per malam, galeri HD, dan konfirmasi instan via WhatsApp.
+              </p>
+              <div class="portfolio-card__meta">
+                <span>Direct Booking</span>
+                <span>ID / EN</span>
+                <span>SEO Ready</span>
+              </div>
+              <button type="button" class="btn btn--outline-gold btn--full portfolio-preview-btn" data-project="svara">
+                <span data-i18n="portfolio.viewDetail">Lihat Detail Demo</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="portfolio-card reveal" data-category="glamping">
+            <div class="portfolio-card__browser">
+              <div class="mini-browser-bar">
+                <span class="dot dot--terra"></span>
+                <span class="dot dot--gold"></span>
+                <span class="dot dot--forest"></span>
+                <span class="mini-browser-bar__url">kalahighland.id</span>
+              </div>
+              <div class="portfolio-card__img-wrap">
+                <img src="assets/portfolio-cabin.jpg" alt="Kala Highland Cabin — Website Glamping & Cabin" loading="lazy" />
+                <span class="portfolio-card__tag">Glamping &amp; Cabin</span>
+              </div>
+            </div>
+            <div class="portfolio-card__body">
+              <h3 class="portfolio-card__title">Kala Highland Cabin</h3>
+              <p class="portfolio-card__desc" data-i18n="portfolio.p2Desc">
+                Landing page hangat untuk glamping &amp; wooden cabin di dataran tinggi lengkap dengan paket staycation, add-on BBQ, dan jadwal check-in.
+              </p>
+              <div class="portfolio-card__meta">
+                <span>WhatsApp Funnel</span>
+                <span>Paket Add-on</span>
+                <span>Google Maps</span>
+              </div>
+              <button type="button" class="btn btn--outline-gold btn--full portfolio-preview-btn" data-project="kala">
+                <span data-i18n="portfolio.viewDetail">Lihat Detail Demo</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="portfolio-card reveal" data-category="resort">
+            <div class="portfolio-card__browser">
+              <div class="mini-browser-bar">
+                <span class="dot dot--terra"></span>
+                <span class="dot dot--gold"></span>
+                <span class="dot dot--forest"></span>
+                <span class="mini-browser-bar__url">nusalokaresort.com</span>
+              </div>
+              <div class="portfolio-card__img-wrap">
+                <img src="assets/portfolio-resort.jpg" alt="Nusa Loka Resort — Website Boutique Resort" loading="lazy" />
+                <span class="portfolio-card__tag">Boutique Resort</span>
+              </div>
+            </div>
+            <div class="portfolio-card__body">
+              <h3 class="portfolio-card__title">Nusa Loka Beach Resort</h3>
+              <p class="portfolio-card__desc" data-i18n="portfolio.p3Desc">
+                Website multi-kamar untuk boutique resort tepi pantai dengan kalender ketersediaan, payment gateway, dan pengalaman mobile super mulus.
+              </p>
+              <div class="portfolio-card__meta">
+                <span>Multi-Room</span>
+                <span>iCal Sync</span>
+                <span>Payment Gateway</span>
+              </div>
+              <button type="button" class="btn btn--outline-gold btn--full portfolio-preview-btn" data-project="nusa">
+                <span data-i18n="portfolio.viewDetail">Lihat Detail Demo</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROSES PENGERJAAN ================= -->
+    <section class="section section--ivory" id="proses">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow__line"></span>
+            <span data-i18n="process.eyebrow">ALUR PENGERJAAN</span>
+          </div>
+          <h2 class="section-title" data-i18n="process.title">
+            Proses Mudah, Transparan, dan Tanpa Ribet Teknis
+          </h2>
+          <p class="section-subtitle" data-i18n="process.subtitle">
+            Anda cukup kirim foto, daftar harga, dan informasi dasar villa — seluruh desain, copywriting, domain, dan pengaturan booking kami bereskan.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="process-step__num">01</span>
+            <h3 class="process-step__title" data-i18n="process.s1Title">Konsultasi &amp; Kirim Materi</h3>
+            <p class="process-step__desc" data-i18n="process.s1Desc">
+              Diskusi singkat via WhatsApp untuk menentukan gaya desain, tipe kamar, alur booking, serta memilih nama domain terbaik untuk villa Anda.
+            </p>
+          </div>
+
+          <div class="process-step reveal">
+            <span class="process-step__num">02</span>
+            <h3 class="process-step__title" data-i18n="process.s2Title">Desain &amp; Pengembangan</h3>
+            <p class="process-step__desc" data-i18n="process.s2Desc">
+              Tim ZhafranCreative menyusun tampilan editorial, merapikan foto, menulis copywriting persuasif, dan membangun sistem booking otomatis.
+            </p>
+          </div>
+
+          <div class="process-step reveal">
+            <span class="process-step__num">03</span>
+            <h3 class="process-step__title" data-i18n="process.s3Title">Preview &amp; Revisi</h3>
+            <p class="process-step__desc" data-i18n="process.s3Desc">
+              Anda bisa mencoba langsung link preview di HP maupun laptop dan memberikan masukan revisi sampai tampilan benar-benar sesuai harapan.
+            </p>
+          </div>
+
+          <div class="process-step reveal">
+            <span class="process-step__num">04</span>
+            <h3 class="process-step__title" data-i18n="process.s4Title">Launch &amp; Panduan Kelola</h3>
+            <p class="process-step__desc" data-i18n="process.s4Desc">
+              Website resmi tayang di domain Anda lengkap dengan SSL aman, terhubung ke WhatsApp &amp; Google Maps, plus dukungan purna jual.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HARGA / PAKET ================= -->
+    <section class="section section--emerald" id="harga">
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head section-head--light reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__line"></span>
+            <span data-i18n="pricing.eyebrow">PAKET &amp; INVESTASI</span>
+          </div>
+          <h2 class="section-title section-title--light" data-i18n="pricing.title">
+            Harga Transparan, Tanpa Biaya Tersembunyi
+          </h2>
+          <p class="section-subtitle section-subtitle--light" data-i18n="pricing.subtitle">
+            Semua paket sudah termasuk domain, hosting cepat, sertifikat keamanan SSL, dan desain responsif untuk HP &amp; desktop.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Paket 1 -->
+          <article class="pricing-card reveal">
+            <div class="pricing-card__head">
+              <span class="pricing-card__tier">Starter Villa</span>
+              <p class="pricing-card__for" data-i18n="pricing.p1For">Cocok untuk 1 unit villa, homestay, atau cabin.</p>
+              <div class="pricing-card__price">
+                <strong>Rp1.499.000</strong>
+                <span data-i18n="pricing.oneTime">/ tahun pertama</span>
+              </div>
+            </div>
+            <ul class="pricing-card__list">
+              <li data-i18n="pricing.p1f1">Landing page eksklusif 1 properti</li>
+              <li data-i18n="pricing.p1f2">Tombol &amp; form booking langsung ke WhatsApp</li>
+              <li data-i18n="pricing.p1f3">Galeri foto, fasilitas &amp; integrasi Google Maps</li>
+              <li data-i18n="pricing.p1f4">Gratis Domain (.com / .my.id) &amp; Hosting 1 tahun</li>
+              <li data-i18n="pricing.p1f5">SSL HTTPS aman &amp; mobile friendly</li>
+              <li data-i18n="pricing.p1f6">Estimasi pengerjaan 3–4 hari kerja</li>
+            </ul>
+            <a
+              href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20tertarik%20dengan%20paket%20Starter%20Villa%20(Rp1.499.000)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline-gold btn--full"
+              data-i18n="pricing.choose"
+            >
+              Pilih Paket Ini
+            </a>
+          </article>
+
+          <!-- Paket 2 (Featured) -->
+          <article class="pricing-card pricing-card--featured reveal">
+            <span class="pricing-card__badge" data-i18n="pricing.popular">Paling Populer</span>
+            <div class="pricing-card__head">
+              <span class="pricing-card__tier">Signature Hospitality</span>
+              <p class="pricing-card__for" data-i18n="pricing.p2For">Ideal untuk villa multi-kamar, glamping &amp; boutique hotel.</p>
+              <div class="pricing-card__price">
+                <strong>Rp2.999.000</strong>
+                <span data-i18n="pricing.oneTime">/ tahun pertama</span>
+              </div>
+            </div>
+            <ul class="pricing-card__list">
+              <li data-i18n="pricing.p2f1">Website multi-halaman (hingga 5 tipe kamar/unit)</li>
+              <li data-i18n="pricing.p2f2">Form booking otomatis + hitung total malam &amp; harga</li>
+              <li data-i18n="pricing.p2f3">Kalender ketersediaan kamar (update mudah)</li>
+              <li data-i18n="pricing.p2f4">Fitur Multi-Bahasa (Indonesia &amp; English)</li>
+              <li data-i18n="pricing.p2f5">Optimasi SEO Google Lokal &amp; Google Business</li>
+              <li data-i18n="pricing.p2f6">Gratis Domain .com, Hosting 1 tahun &amp; revisi 3x</li>
+            </ul>
+            <a
+              href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20tertarik%20dengan%20paket%20Signature%20Hospitality%20(Rp2.999.000)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--gold btn--full btn--glow"
+              data-i18n="pricing.choose"
+            >
+              Pilih Paket Ini
+            </a>
+          </article>
+
+          <!-- Paket 3 -->
+          <article class="pricing-card reveal">
+            <div class="pricing-card__head">
+              <span class="pricing-card__tier">Custom Resort &amp; Group</span>
+              <p class="pricing-card__for" data-i18n="pricing.p3For">Untuk manajemen properti, banyak villa, atau resort.</p>
+              <div class="pricing-card__price">
+                <strong>Rp5.499.000</strong>
+                <span data-i18n="pricing.starting">/ mulai dari</span>
+              </div>
+            </div>
+            <ul class="pricing-card__list">
+              <li data-i18n="pricing.p3f1">Desain 100% custom untuk multi-properti</li>
+              <li data-i18n="pricing.p3f2">Integrasi Payment Gateway (QRIS, VA, Kartu Kredit)</li>
+              <li data-i18n="pricing.p3f3">Sinkronisasi iCal dengan Airbnb &amp; Booking.com</li>
+              <li data-i18n="pricing.p3f4">Dashboard admin ubah harga, promo &amp; blokir tanggal</li>
+              <li data-i18n="pricing.p3f5">Email konfirmasi reservasi otomatis ke tamu</li>
+              <li data-i18n="pricing.p3f6">Support prioritas &amp; maintenance 3 bulan</li>
+            </ul>
+            <a
+              href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20ingin%20diskusi%20untuk%20paket%20Custom%20Resort%20%26%20Group."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline-gold btn--full"
+              data-i18n="pricing.discuss"
+            >
+              Diskusi Kebutuhan
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ SECTION ================= -->
+    <section class="section section--ivory" id="faq">
+      <div class="container container--narrow">
+        <div class="section-head reveal">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow__line"></span>
+            <span data-i18n="faq.eyebrow">PERTANYAAN UMUM</span>
+          </div>
+          <h2 class="section-title" data-i18n="faq.title">Hal yang Sering Ditanyakan Pemilik Villa</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open reveal">
+            <button type="button" class="faq-item__q" aria-expanded="true">
+              <span data-i18n="faq.q1">Apakah harga sudah termasuk domain dan hosting?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__a">
+              <p data-i18n="faq.a1">
+                Ya, semua paket sudah termasuk domain pilihan Anda (misalnya namavilla.com) dan hosting cepat untuk 1 tahun pertama beserta sertifikat keamanan SSL (HTTPS). Anda tidak perlu pusing membeli layanan terpisah.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span data-i18n="faq.q2">Apakah saya tetap bisa memakai Airbnb / Traveloka sambil punya website sendiri?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__a">
+              <p data-i18n="faq.a2">
+                Tentu saja! Website sendiri justru melengkapi OTA Anda. Tamu yang menemukan villa Anda lewat Instagram, TikTok, Google Maps, atau tamu repeat order dapat diarahkan untuk booking langsung di website agar Anda hemat 15–20% komisi.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span data-i18n="faq.q3">Berapa lama proses pembuatan website sampai siap online?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__a">
+              <p data-i18n="faq.a3">
+                Untuk paket Starter Villa rata-rata selesai dalam 3–4 hari kerja sejak materi (foto &amp; info harga) diterima. Untuk paket Signature Hospitality sekitar 5–7 hari kerja, sedangkan Custom Resort menyesuaikan kelengkapan fitur.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span data-i18n="faq.q4">Bagaimana jika nanti saya ingin mengubah harga atau foto villa?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__a">
+              <p data-i18n="faq.a4">
+                Sangat mudah. Anda akan mendapatkan panduan singkat untuk memperbarui harga/foto sendiri, atau cukup kirim pesan ke WhatsApp tim ZhafranCreative jika ingin kami bantu update secara praktis.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span data-i18n="faq.q5">Berapa biaya perpanjangan di tahun berikutnya?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__a">
+              <p data-i18n="faq.a5">
+                Di tahun berikutnya Anda hanya perlu memperpanjang domain dan hosting saja (mulai sekitar Rp450.000 – Rp650.000 per tahun), tanpa biaya komisi per booking sedikit pun.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span data-i18n="faq.q6">Bagaimana sistem pembayarannya?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__a">
+              <p data-i18n="faq.a6">
+                Cukup DP 50% di awal untuk memulai desain dan pendaftaran domain, lalu pelunasan 50% setelah website selesai Anda review dan siap dipublikasikan secara penuh.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA BANNER ================= -->
+    <section class="section section--ivory cta-wrapper">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-banner__content">
+            <div class="eyebrow">
+              <span class="eyebrow__line"></span>
+              <span data-i18n="ctaBanner.eyebrow">MULAI HARI INI</span>
+            </div>
+            <h2 class="cta-banner__title" data-i18n="ctaBanner.title">
+              Siap Terima Booking Langsung untuk Villa Anda?
+            </h2>
+            <p class="cta-banner__desc" data-i18n="ctaBanner.desc">
+              Konsultasi gratis tanpa komitmen. Ceritakan konsep villa atau penginapan Anda, dan kami bantu rekomendasikan desain serta fitur terbaiknya.
+            </p>
+          </div>
+          <div class="cta-banner__actions">
+            <a
+              href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20mau%20konsultasi%20gratis%20untuk%20pembuatan%20website%20villa%2Fpenginapan."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--gold btn--lg btn--glow"
+            >
+              <svg class="icon-wa" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span data-i18n="ctaBanner.btn">Chat WhatsApp Sekarang</span>
+            </a>
+            <span class="cta-banner__phone">WhatsApp: 0858-0111-2024</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 6C20 14 20 22 24 26C28 22 28 14 24 6Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9.5 34.5C17.5 33.5 23 29.5 24 26C19 25 12 27.5 9.5 34.5Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M38.5 34.5C36 27.5 29 25 24 26C25 29.5 30.5 33.5 38.5 34.5Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24" cy="26" r="2.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Zhafran</span>
+            <span class="brand__sub">CREATIVE</span>
+          </span>
+        </a>
+        <p class="footer__tagline" data-i18n="footer.tagline">
+          Studio digital spesialis pembuatan website direct booking yang elegan untuk villa, glamping, homestay, dan boutique resort di seluruh Indonesia.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__heading" data-i18n="footer.navTitle">Navigasi</h3>
+        <a href="#layanan" data-i18n="nav.services">Layanan</a>
+        <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#proses" data-i18n="nav.process">Proses</a>
+        <a href="#harga" data-i18n="nav.pricing">Harga</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__heading" data-i18n="footer.contactTitle">Kontak Langsung</h3>
+        <a
+          href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20ingin%20konsultasi%20pembuatan%20website%20villa."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp: +62 858-0111-2024
+        </a>
+        <span data-i18n="footer.hours">Senin – Minggu, 09.00 – 21.00 WIB</span>
+        <span data-i18n="footer.serviceArea">Melayani seluruh Indonesia</span>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; 2026 ZhafranCreative. <span data-i18n="footer.rights">Seluruh hak cipta dilindungi.</span></p>
+    </div>
+  </footer>
+
+  <!-- ================= PORTFOLIO PREVIEW MODAL ================= -->
+  <div class="modal" id="portfolioModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" id="modalClose" aria-label="Tutup preview">&times;</button>
+      <div class="modal__media">
+        <img src="" alt="" id="modalImg" />
+      </div>
+      <div class="modal__body">
+        <span class="modal__domain" id="modalDomain"></span>
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p class="modal__desc" id="modalDesc"></p>
+        <ul class="modal__highlights" id="modalHighlights"></ul>
+        <div class="modal__actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--full" id="modalWaBtn">
+            <span data-i18n="modal.cta">Buat Website Seperti Ini</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+  <a
+    href="https://wa.me/6285801112024?text=Halo%20ZhafranCreative%2C%20saya%20ingin%20konsultasi%20gratis%20pembuatan%20website%20untuk%20villa%2Fpenginapan."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Hubungi ZhafranCreative via WhatsApp"
+  >
+    <span class="wa-float__tooltip" data-i18n="nav.cta">Konsultasi Gratis</span>
+    <span class="wa-float__circle">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+          fill="currentColor"
+        />
+      </svg>
+    </span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
