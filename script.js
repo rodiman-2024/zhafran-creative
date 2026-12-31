@@ -469,7 +469,7 @@
       "stats.s2": "Website Siap Live",
       "stats.s3": "Mobile & SEO Friendly",
       "stats.s4Val": "Gratis",
-      "stats.s4": "Domain & Hosting Tahun 1",
+      "stats.s4": "Domain Tahun 1",
 
       "directFlow.title1": "Terima Booking Langsung",
       "directFlow.titleFrom": "dari",
@@ -676,7 +676,7 @@
       "stats.s2": "Launch Turnaround",
       "stats.s3": "Mobile & SEO Ready",
       "stats.s4Val": "Free",
-      "stats.s4": "Year-1 Domain & Hosting",
+      "stats.s4": "Year-1 Domain",
 
       "directFlow.title1": "Accept Direct Bookings",
       "directFlow.titleFrom": "from",
